@@ -2,12 +2,13 @@ load("@gazelle//:def.bzl", "gazelle")
 
 # gazelle:prefix github.com/thenakulchawla/shenanigans
 
-# Run `bazel run //:gazelle` to (re)generate BUILD.bazel files for parse-git and go-dsa.
+# Run `bazel run //:gazelle` to (re)generate BUILD.bazel files for parse-git, go-dsa and workbench.
 gazelle(
     name = "gazelle",
     args = [
         "parse-git",
         "go-dsa",
+        "workbench",
     ],
 )
 
