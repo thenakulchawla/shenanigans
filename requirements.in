@@ -8,4 +8,4 @@ flask-restful
 flask-mongoengine
 mongoengine
 python-dotenv
-werkzeug<3  # Flask 2.2 uses werkzeug.urls.url_quote, removed in 3.0
+werkzeug<4  # Flask 2.2 uses werkzeug.urls.url_quote, removed in 3.0
