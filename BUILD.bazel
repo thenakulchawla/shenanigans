@@ -1,15 +1,44 @@
-load("@gazelle//:def.bzl", "gazelle")
+load("@gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary")
+load("@pypi//:requirements.bzl", "all_whl_requirements")
+load("@rules_python_gazelle_plugin//manifest:defs.bzl", "gazelle_python_manifest")
+load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
 
 # gazelle:prefix github.com/thenakulchawla/shenanigans
+# gazelle:exclude clean/clean
 
-# Run `bazel run //:gazelle` to (re)generate BUILD.bazel files for parse-git, go-dsa and workbench.
+# Maps Python import names to the pip wheels that provide them.
+modules_mapping(
+    name = "modules_map",
+    wheels = all_whl_requirements,
+)
+
+# Run `bazel run //:gazelle_python_manifest.update` after changing requirements_lock.txt.
+gazelle_python_manifest(
+    name = "gazelle_python_manifest",
+    modules_mapping = ":modules_map",
+    pip_repository_name = "pypi",
+    requirements = "//:requirements_lock.txt",
+)
+
+gazelle_binary(
+    name = "gazelle_bin",
+    languages = DEFAULT_LANGUAGES + ["@rules_python_gazelle_plugin//python"],
+)
+
+# Run `bazel run //:gazelle` to (re)generate BUILD.bazel files for the Go and Python projects.
 gazelle(
     name = "gazelle",
     args = [
         "parse-git",
         "go-dsa",
         "workbench",
+        "python-dsa",
+        "lamport-clocks",
+        "clean",
+        "stellar-assignment",
+        "test_programs",
     ],
+    gazelle = ":gazelle_bin",
 )
 
-exports_files(["go.mod", "go.work", "go.work.sum"])
+exports_files(["go.mod", "go.work", "go.work.sum", "requirements_lock.txt"])

@@ -1,0 +1,343 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+# gazelle:python_root
+
+py_binary(
+    name = "arrange",
+    srcs = ["arrange.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "array_rotation",
+    srcs = ["array_rotation.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "atoi",
+    srcs = ["atoi.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "basic_1",
+    srcs = ["basic_1.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "combination_sum",
+    srcs = ["combination_sum.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "cyclic_sort",
+    srcs = ["cyclic_sort.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "divide",
+    srcs = ["divide.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "fibonacci",
+    srcs = ["fibonacci.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "graph_demo",
+    srcs = ["graph_demo.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+    deps = [":python-dsa"],
+)
+
+py_binary(
+    name = "hamming_distance",
+    srcs = ["hamming_distance.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "insert_interval",
+    srcs = ["insert_interval.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "insert_node_level_order",
+    srcs = ["insert_node_level_order.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+    deps = [":python-dsa"],
+)
+
+py_binary(
+    name = "is_palindrome",
+    srcs = ["is_palindrome.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "isomorphic",
+    srcs = ["isomorphic.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "jump_game",
+    srcs = ["jump_game.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "kth_smallest",
+    srcs = ["kth_smallest.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "linkedList",
+    srcs = ["linkedList.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "linked_queue",
+    srcs = ["linked_queue.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "longest_common_prefix",
+    srcs = ["longest_common_prefix.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "longest_palindrome",
+    srcs = ["longest_palindrome.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "max_area",
+    srcs = ["max_area.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "max_bandwidth",
+    srcs = ["max_bandwidth.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "max_sub_array",
+    srcs = ["max_sub_array.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "max_subarray_k",
+    srcs = ["max_subarray_k.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "median_sorted_arrays",
+    srcs = ["median_sorted_arrays.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "merge_intervals",
+    srcs = ["merge_intervals.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "merge_sort",
+    srcs = ["merge_sort.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "min_in_rotated_array",
+    srcs = ["min_in_rotated_array.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "min_meeting_rooms",
+    srcs = ["min_meeting_rooms.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "n_queens",
+    srcs = ["n_queens.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "permutation",
+    srcs = ["permutation.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "plus_one",
+    srcs = ["plus_one.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "quicksort",
+    srcs = ["quicksort.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "reaarange_acc_indexes",
+    srcs = ["reaarange_acc_indexes.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "reverse",
+    srcs = ["reverse.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "roman_int",
+    srcs = ["roman_int.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "separate_positive_negative",
+    srcs = ["separate_positive_negative.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "set_zeroes",
+    srcs = ["set_zeroes.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "shortest_subarray_to_sort",
+    srcs = ["shortest_subarray_to_sort.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "spiral_matrix",
+    srcs = ["spiral_matrix.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "strStr",
+    srcs = ["strStr.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "sum_recursion",
+    srcs = ["sum_recursion.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "three_sum",
+    srcs = ["three_sum.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "trie",
+    srcs = ["trie.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "unique_paths",
+    srcs = ["unique_paths.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_binary(
+    name = "valid_parenthesis",
+    srcs = ["valid_parenthesis.py"],
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_library(
+    name = "python-dsa",
+    srcs = [
+        "arrange.py",
+        "array_rotation.py",
+        "atoi.py",
+        "basic_1.py",
+        "combination_sum.py",
+        "cyclic_sort.py",
+        "divide.py",
+        "fibonacci.py",
+        "graph.py",
+        "graph_demo.py",
+        "hamming_distance.py",
+        "inorder_traversal.py",
+        "insert_interval.py",
+        "insert_node_level_order.py",
+        "is_palindrome.py",
+        "isomorphic.py",
+        "jump_game.py",
+        "kth_smallest.py",
+        "linkedList.py",
+        "linked_queue.py",
+        "longest_common_prefix.py",
+        "longest_palindrome.py",
+        "max_area.py",
+        "max_bandwidth.py",
+        "max_sub_array.py",
+        "max_subarray_k.py",
+        "median_sorted_arrays.py",
+        "merge_intervals.py",
+        "merge_sort.py",
+        "min_in_rotated_array.py",
+        "min_meeting_rooms.py",
+        "n_queens.py",
+        "node.py",
+        "permutation.py",
+        "plus_one.py",
+        "quicksort.py",
+        "reaarange_acc_indexes.py",
+        "reverse.py",
+        "roman_int.py",
+        "separate_positive_negative.py",
+        "set_zeroes.py",
+        "shortest_subarray_to_sort.py",
+        "spiral_matrix.py",
+        "strStr.py",
+        "sum_recursion.py",
+        "three_sum.py",
+        "trie.py",
+        "unique_paths.py",
+        "valid_parenthesis.py",
+    ],
+    imports = ["."],  # keep: scripts import each other by bare name ("from node import Node")
+    visibility = ["//python-dsa:__subpackages__"],
+)
+
+py_test(
+    name = "test_xor",
+    srcs = ["test_xor.py"],
+)

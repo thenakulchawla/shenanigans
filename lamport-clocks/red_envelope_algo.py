@@ -6,7 +6,6 @@ import random
 from multiprocessing import Manager, Value
 import uuid
 import time
-from sets import Set
 
 # Setting logger https://docs.python.org/2/library/logging.html
 logging_file = gethostname()+".out"
@@ -20,8 +19,8 @@ logging.debug("================WECHAT CHINESE ENVELOPE GAME===============")
 NUM_PEERS = 2
 ack_count = {}
 req_res = {}
-completed_requests = Set()
-might_win = Set()
+completed_requests = set()
+might_win = set()
 
 def generate_money(timestamp):
     # Reference: https://stackoverflow.com/questions/22878625/receiving-broadcast-packets-in-python
@@ -34,7 +33,7 @@ def generate_money(timestamp):
         set_clock_for_send(timestamp)
         packet = ID+"|"+gethostname()+"|"+money+"|"+str(timestamp.value)+"|MON"
         debug_msg = "Sending red envelope | REQUEST ID - "+ID+" | SENDER - "+gethostname()+" | AMOUNT- "+money+" TIMESTAMP "+ str(timestamp.value)
-        sock1.sendto(packet, ('255.255.255.255', 8586))
+        sock1.sendto(packet.encode(), ('255.255.255.255', 8586))
         logging.debug(debug_msg)
         time.sleep(2)
         i=i+1
@@ -66,7 +65,7 @@ def open_envelope(req_id, host, money, recvd_timestamp, timestamp, sock):
     set_clock_for_send(timestamp)
     t = str(timestamp.value)
     packet = req_id+"|"+gethostname()+"|"+money+"|"+t+"|"+"REQ"
-    sock.sendto(packet, ('255.255.255.255', 8586))
+    sock.sendto(packet.encode(), ('255.255.255.255', 8586))
     if req_id not in req_res:
         req_res[req_id] = gethostname()+"|"+money+"|"+t
     debug_msg = gethostname()+ " wants to open the envelope | REQUEST ID - "+req_id+" | SENDER- "+host+" | AMOUNT- "+money+" TIMESTAMP- "+ t
@@ -81,7 +80,7 @@ def approve(req_id, host, money, recvd_timestamp, timestamp, sock):
     set_clock_for_send(timestamp)
     t = str(timestamp.value)
     packet = req_id+"|"+gethostname()+"|"+money+"|"+t+"|"+"ACK"
-    sock.sendto(packet,(host, 8586))
+    sock.sendto(packet.encode(),(host, 8586))
     debug_msg = "Sending ACK message | REQUEST ID - "+req_id+" | SENDER- "+gethostname()+" | CLAIMER- "+host+" | AMOUNT- "+money+"| TIMESTAMP- "+t
     logging.debug(debug_msg)
 
@@ -104,7 +103,7 @@ def request_release(req_id, host, money, recvd_timestamp, timestamp, sock):
     set_clock_for_send(timestamp)
     t = str(timestamp.value)
     packet = req_id+"|"+gethostname()+"|"+money+"|"+t+"|"+"REL"
-    sock.sendto(packet,('255.255.255.255', 8586))
+    sock.sendto(packet.encode(),('255.255.255.255', 8586))
     debug_msg = "Sending Release resource message | REQUEST ID - "+req_id+" | SENDER- "+gethostname()+" | CLAIMER- "+host+" | AMOUNT-"+money+"| TIMESTAMP- "+t
     logging.debug(debug_msg)
 
@@ -119,7 +118,7 @@ def release(req_id, host, money, recvd_timestamp, timestamp, sock):
             set_clock_for_send(timestamp)
             t = str(timestamp.value)
             packet = req_id+"|"+gethostname()+"|"+money+"|"+t+"|"+"WIN"
-            sock.sendto(packet,(host, 8586))
+            sock.sendto(packet.encode(),(host, 8586))
         if req_id in req_res:
             del req_res[req_id]
         envelope_claimed(req_id)
@@ -140,7 +139,7 @@ def listen_to_packets(timestamp):
     sock2.bind(('', 8586))
   
     while True:
-        packet = sock2.recvfrom(2048)[0]
+        packet = sock2.recvfrom(2048)[0].decode()
         ID, HOST, MONEY, TIME, TYPE = packet.split("|")
         if (HOST == gethostname()):
             continue
