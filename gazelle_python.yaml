@@ -1,0 +1,32 @@
+# GENERATED FILE - DO NOT EDIT!
+#
+# To update this file, run:
+#   bazel run //:gazelle_python_manifest.update
+
+---
+manifest:
+  modules_mapping:
+    aniso8601: aniso8601
+    bson: pymongo
+    click: click
+    dns: dnspython
+    dotenv: python_dotenv
+    email_validator: email_validator
+    flask: Flask
+    flask_mongoengine: flask_mongoengine
+    flask_restful: Flask_RESTful
+    flask_wtf: flask_wtf
+    gridfs: pymongo
+    idna: idna
+    itsdangerous: itsdangerous
+    jinja2: jinja2
+    markupsafe: markupsafe
+    mongoengine: mongoengine
+    pymongo: pymongo
+    pytz: pytz
+    six: six
+    werkzeug: werkzeug
+    wtforms: wtforms
+  pip_repository:
+    name: pypi
+integrity: 7366042c2b32f3ea90580b239092619e3448476103d349b3e8511be84206ed34

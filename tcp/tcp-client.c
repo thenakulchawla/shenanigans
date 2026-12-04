@@ -2,6 +2,8 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <netinet/ip.h>
+#include <arpa/inet.h>
+#include <unistd.h>
 int main() {
   // Step 1: Create a socket
   int sockfd = socket(AF_INET, SOCK_STREAM, 0);

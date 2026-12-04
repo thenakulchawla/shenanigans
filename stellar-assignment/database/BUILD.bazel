@@ -1,0 +1,12 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "database",
+    srcs = [
+        "db.py",
+        "models.py",
+    ],
+    imports = [".."],
+    visibility = ["//stellar-assignment:__subpackages__"],
+    deps = ["@pypi//flask_mongoengine"],
+)

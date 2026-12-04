@@ -1,0 +1,52 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# The modules include each other's headers with relative paths ("../integration/catalog.h"),
+# so the library exposes every header under src/.
+cc_library(
+    name = "spatial-db-lib",
+    srcs = [
+        "src/data-storage/data-storage.cpp",
+        "src/integration/catalog.cpp",
+        "src/integration/geometry.cpp",
+        "src/query-processing/OperatorDictionary.cpp",
+        "src/query-processing/PointOperations.cpp",
+        "src/query-processing/QueryProcessing.cpp",
+        "src/query-processing/QueryResult.cpp",
+        "src/query-processing/QueryTree.cpp",
+        "src/query-processing/RectangleOperations.cpp",
+    ],
+    hdrs = glob(
+        ["src/**/*.h"],
+        exclude = [
+            "src/data-partitioning-indexing/Individual module/**",
+            "src/data-partitioning-indexing/Working test codes/**",
+        ],
+    ),
+    copts = ["-std=c++14"],  # Boost.Geometry needs C++14 or newer.
+    deps = [
+        "@boost.config",
+        "@boost.foreach",
+        "@boost.geometry",
+    ],
+)
+
+# Interactive query engine: `bazel run //In-Memory-Spatial-DB:spatial-db`
+cc_binary(
+    name = "spatial-db",
+    srcs = ["src/integration/main.cpp"],
+    copts = ["-std=c++14"],
+    deps = [":spatial-db-lib"],
+)
+
+[cc_binary(
+    name = name,
+    srcs = [src],
+    copts = ["-std=c++14"],
+    deps = [":spatial-db-lib"],
+) for name, src in [
+    ("spatial-index-point-test", "src/spatial-partitioning-indexing/spatialIndexingPointTest.cpp"),
+    ("spatial-index-rect-test", "src/spatial-partitioning-indexing/spatialIndexingRectTest.cpp"),
+    ("integration-test", "src/integration/integrationTest.cpp"),
+    ("benchmarking", "src/integration/benchmarking.cpp"),
+]]

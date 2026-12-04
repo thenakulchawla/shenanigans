@@ -1,0 +1,19 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "resources",
+    srcs = [
+        "errors.py",
+        "routes.py",
+        "snippets.py",
+    ],
+    imports = [".."],
+    visibility = ["//stellar-assignment:__subpackages__"],
+    deps = [
+        "//stellar-assignment/database",
+        "//stellar-assignment/services",
+        "@pypi//flask",
+        "@pypi//flask_restful",
+        "@pypi//mongoengine",
+    ],
+)

@@ -1,0 +1,9 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "services",
+    srcs = ["snippet_service.py"],
+    imports = [".."],
+    visibility = ["//stellar-assignment:__subpackages__"],
+    deps = ["//stellar-assignment/database"],
+)

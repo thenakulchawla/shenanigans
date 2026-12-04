@@ -1,0 +1,26 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+# gazelle:python_root
+
+py_binary(
+    name = "run",
+    srcs = ["run.py"],
+    visibility = ["//stellar-assignment:__subpackages__"],
+    deps = [":stellar-assignment"],
+)
+
+py_library(
+    name = "stellar-assignment",
+    srcs = [
+        "app.py",
+        "run.py",
+    ],
+    visibility = ["//stellar-assignment:__subpackages__"],
+    deps = [
+        "//stellar-assignment/database",
+        "//stellar-assignment/resources",
+        "@pypi//flask",
+        "@pypi//flask_restful",
+        "@pypi//python_dotenv",
+    ],
+)

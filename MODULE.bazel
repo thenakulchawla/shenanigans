@@ -3,8 +3,16 @@ module(
     version = "0.0.0",
 )
 
-bazel_dep(name = "rules_go", version = "0.61.1", repo_name = "io_bazel_rules_go")
+bazel_dep(name = "rules_go", version = "0.65.0", repo_name = "io_bazel_rules_go")
 bazel_dep(name = "gazelle", version = "0.51.3")
+bazel_dep(name = "rules_python", version = "1.9.3")
+bazel_dep(name = "rules_python_gazelle_plugin", version = "1.9.3")
+bazel_dep(name = "rules_cc", version = "0.2.29")
+bazel_dep(name = "boost.geometry", version = "1.92.0")
+bazel_dep(name = "boost.foreach", version = "1.92.0")
+bazel_dep(name = "boost.config", version = "1.92.0")
+
+# Go
 
 go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk")
 go_sdk.download(version = "1.27.1")
@@ -17,3 +25,19 @@ use_repo(
     "com_github_stretchr_testify",
     "com_github_thenakulchawla_parchment",
 )
+
+# Python
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    is_default = True,
+    python_version = "3.11",
+)
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "pypi",
+    python_version = "3.11",
+    requirements_lock = "//:requirements_lock.txt",
+)
+use_repo(pip, "pypi")
