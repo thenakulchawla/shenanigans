@@ -9,20 +9,42 @@ manifest:
     aniso8601: aniso8601
     blinker: blinker
     bson: pymongo
+    cffi: cffi
+    clarabel: clarabel
     click: click
+    cloudpickle: cloudpickle
+    cvxpy: cvxpy
+    dateutil: python_dateutil
     dns: dnspython
     dotenv: python_dotenv
     flask: flask
     flask_restful: Flask_RESTful
     gridfs: pymongo
+    highspy: highspy
     itsdangerous: itsdangerous
     jinja2: jinja2
+    joblib: joblib
     markupsafe: markupsafe
     mongoengine: mongoengine
+    narwhals: narwhals
+    numpy: numpy
+    osqp: osqp
+    pandas: pandas
+    pycparser: pycparser
     pymongo: pymongo
     pytz: pytz
+    qdldl: qdldl
+    scipy: scipy
+    scs: scs
+    setup: cvxpy
+    setuptools: setuptools
     six: six
+    sklearn: scikit_learn
+    sparsediffpy: sparsediffpy
+    tensorly: tensorly
+    threadpoolctl: threadpoolctl
+    tzdata: tzdata
     werkzeug: werkzeug
   pip_repository:
     name: pypi
-integrity: c6130d4d211f9428c44cd552baa214b79ec93a4ce0cf966c0c3f2e4c2df016ca
+integrity: f86d67e494d8b1106c598990bc366f5e489a050b213010e57de7c98487faea50

@@ -6,7 +6,7 @@ import (
 	"sync"
 
 	"github.com/thenakulchawla/shenanigans/go-fundamentals/internal/worker"
-	"github.com/thenakulchawla/parchment"
+	"github.com/thenakulchawla/shenanigans/parchment"
 	"go.uber.org/multierr"
 	"golang.org/x/sync/errgroup"
 )

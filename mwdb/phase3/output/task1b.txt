@@ -1,0 +1,14 @@
+movieid           moviename
+34271    4355      Legally Blonde
+28599    3653            Badlands
+9561     1238       Groundhog Day
+9760     1251  Young Frankenstein
+10013    1277        Paris, Texas
+State relevant movies space separated ONLY4355 3653
+State non relevant movies space separated ONLY1277
+      movieid                 moviename
+1736     3988  Amazon Women on the Moon
+2378     5571            White Oleander
+3489     8540               Rock & Rule
+3483     8520             Silver Streak
+1325     3049                   Go West

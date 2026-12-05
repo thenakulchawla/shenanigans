@@ -1,0 +1,63 @@
+\begin{thebibliography}{10}
+
+\bibitem{svd}
+{Singular Value Decomposition}.
+\newblock \url{https://en.wikipedia.org/wiki/Singular-value_decomposition}.
+\newblock [Online; accessed 21-October-2017].
+
+\bibitem{lda}
+David~M Blei, Andrew~Y Ng, and Michael~I Jordan.
+\newblock Latent dirichlet allocation.
+\newblock {\em Journal of machine Learning research}, 3(Jan):993--1022, 2003.
+
+\bibitem{candecomp}
+J.~Douglas Carroll and Jih-Jie Chang.
+\newblock Analysis of individual differences in multidimensional scaling via an
+  n-way generalization of ``eckart-young'' decomposition.
+\newblock {\em Psychometrika}, 35(3):283--319, Sep 1970.
+
+\bibitem{parafac}
+Richard~A Harshman and Margaret~E Lundy.
+\newblock The parafac model for three-way factor analysis and multidimensional
+  scaling.
+\newblock {\em Research methods for multimode data analysis}, 46:122--215,
+  1984.
+
+\bibitem{kl_divergence}
+S.~Kullback and R.~A. Leibler.
+\newblock On information and sufficiency.
+\newblock {\em Ann. Math. Statist.}, 22(1):79--86, 03 1951.
+
+\bibitem{rwr}
+Jia-Yu Pan, Hyung-Jeong Yang, Christos Faloutsos, and Pinar Duygulu.
+\newblock Automatic multimedia cross-modal correlation discovery.
+\newblock In {\em Proceedings of the Tenth ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, KDD '04, pages 653--658, New York,
+  NY, USA, 2004. ACM.
+
+\bibitem{contentbased}
+C~Rajivegandhi and V~Murugesh.
+\newblock Content based image processing using relevance feedback with null
+  space lda (nlda).
+\newblock {\em International Journal of Computer Applications}, 60(5), 2012.
+
+\bibitem{eighteenth}
+Paul Resnick, Neophytos Iacovou, Mitesh Suchak, Peter Bergstrom, and John
+  Riedl.
+\newblock Grouplens: an open architecture for collaborative filtering of
+  netnews.
+\newblock In {\em Proceedings of the 1994 ACM conference on Computer supported
+  cooperative work}, pages 175--186. ACM, 1994.
+
+\bibitem{improving}
+Gerard Salton and Chris Buckley.
+\newblock Improving retrieval performance by relevance feedback.
+\newblock {\em Readings in information retrieval}, 24(5):355--363, 1997.
+
+\bibitem{seventeenth}
+J.~Ben Schafer, Joseph Konstan, and John Riedl.
+\newblock Recommender systems in e-commerce.
+\newblock In {\em Proceedings of the 1st ACM Conference on Electronic
+  Commerce}, EC '99, pages 158--166, New York, NY, USA, 1999. ACM.
+
+\end{thebibliography}

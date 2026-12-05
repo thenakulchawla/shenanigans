@@ -1,0 +1,21 @@
+(mwdb) ➜  mwdb_phase3 git:(master) ✗ python task1d.py PPR 6
+task1d.py:96: SettingWithCopyWarning:
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: http://pandas.pydata.org/pandas-docs/stable/indexing.html#indexing-view-versus-copy
+  mlratings_user_df['watchability'] = mlratings_user_df['ts_weight'] * mlratings_user_df['rating']
+     movieid              moviename
+     0     1736             Wide Awake
+     1     9866  Puccini For Beginners
+     2      694                   Cosi
+     3     3912    She's Having a Baby
+     4     2532     My Science Project
+     State relevant movies space separated ONLY1736 9866
+     State non relevant movies space separated ONLY694
+           movieid              moviename
+	   4042     9866  Puccini For Beginners
+	   750      1736             Wide Awake
+	   533      1237                   Diva
+	   2190     4991           Carmen Jones
+	   1351     3079            Topsy-Turvy

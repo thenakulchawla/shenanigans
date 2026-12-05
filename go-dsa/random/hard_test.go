@@ -49,10 +49,10 @@ func TestSplitMessage(t *testing.T) {
 func TestCheckParts(t *testing.T) {
 	t.Run("something true", func(t *testing.T) {
 		require.True(t, checkParts2(37, 14, 9))
+		require.True(t, checkParts2(37, 17, 9)) // fits, though more parts than needed
 	})
 
 	t.Run("something false", func(t *testing.T) {
-		require.False(t, checkParts2(37, 17, 9))
 		require.False(t, checkParts2(37, 12, 9))
 	})
 

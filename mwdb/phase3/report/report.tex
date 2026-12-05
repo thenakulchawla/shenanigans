@@ -1,0 +1,999 @@
+\documentclass[a4paper]{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{bm} % For bolding mathematical text.
+\usepackage[colorinlistoftodos]{todonotes}
+
+\topmargin=-0.5in
+\evensidemargin=-0.2in
+\oddsidemargin=-0.2in
+\textwidth=6.5in
+\textheight=9.5in
+\linespread{1}
+
+
+\title{CSE 515 Multimedia and Web Databases
+\\
+\\
+\Large{Project Phase \#3}
+\\
+\large{Group \#12}
+}
+
+\author{
+    \\
+    \textbf{Group Members:} \\
+    Nakul Chawla \\
+    Jayanth Kumar Melinavolagerehalli Jayaramaiah \\
+    Jitesh Kamble \\
+    Simarpreet Kaur \\
+    Chaynika Saikia \\
+    Harshdeep Singh Sandhu \\
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report details the implementation of Phase 3 of the CSE 515 project, in
+which we implement various techniques for movie recommendations after applying
+dimensionality reduction for the movie data set. Next, we implement a
+probabilistic feedback mechanism to revise the results for the recommendations
+based on the user’s feedback. Also, we implement Locality sensitive hashing for
+indexing high dimensional movie data and perform r-nearest neighbour based
+similarity search for the indexed data. The results obtained are revised by
+implementing an r-nearest neighbour based relevance feedback based on the user’s
+feedback. Finally, we implement 3 classification algorithms, r-nearest
+neighbour, Decision trees and n-ary SVM to classify the given labelled movies.
+    \\
+    \\
+    \textbf{Keywords}: TF, IDF, Singular Value Decomposition, Principal
+    Component Analysis, Latent Dirichlet Allocation, K-means clustering,
+    Kullback-Leibler Divergence, Tensor, Candecomp/Parafac Decomposition, Tensor
+    Decomposition, Random walk with Restart, Persoalized Page Rank,seed,Local
+    Sensitive Hashing, Probabilistic Relevance Feedback.
+\end{abstract}
+
+\clearpage
+
+\section{Introduction}
+    This section gives information about the Phase \#3 of the Multimedia and Web Database(CSE 515)
+    project. This section details terminology used throughout the document, the problem specification,
+    and core assumptions made in the implementation of the similarity based recommendation of movies.
+
+    \subsection{Terminology}
+        \begin{description}
+            \item[TF]:
+                Term Frequency. TF for a feature $i$ is calculated as:
+                \begin{align}
+                    \mbox{tf}_i = \frac{n_i}{K}
+                \end{align}
+                where $n_i$ is the number of times term $i$ appears in a document having $K$ terms.
+            \item[IDF]:
+                Inverse Document Frequency. IDF for a feature $i$ is calculated as:
+                \begin{align}
+                    \mbox{idf}_i = \log{\frac{N}{m_i}} \label{eqn:idf}
+                \end{align}
+                where $m_i$ is the number of documents having term $i$ in a database having $N$ documents.
+            \item[TF-IDF]:
+                TF-IDF for a feature $i$ is calculated as:
+                \begin{align}
+                    \mbox{tf-idf}_i = \frac{n_i}{K} \cdot \log{\frac{N}{m_i}}
+                \end{align}
+                where $m_i$ is the number of documents having term $i$ in a database with $N$ documents.
+            \item[Vector Space Model]:
+                Vector space model or term vector model is an algebraic model for representing text
+                documents (and any objects, in general) as vectors of identifiers, such as, for example,
+                index terms. It is used in information filtering , information retrieval , indexing and
+                relevance rankings \cite{lda}. Relevance rankings of documents corresponding
+                to a particular term can be calculated in this model.
+
+            \item[Graph Model]:
+                It is a probabilistic model for which a graph expresses the conditional probabilities for the
+                random variables represented by the nodes of the graph.
+
+            \item[Latent Semantics]:
+                These are the underlying (hidden) meanings or concepts for a given set of data.
+
+            \item[Eigen vectors and Eigen values]:
+                \begin{align}
+                    \mathbf{A}\vec{x} = \lambda \vec{x}
+                \end{align}
+                where $\vec{x}$ is an Eigen vector and $\lambda$ is the corresponding Eigen value.
+
+            \item[SVD]:
+                Singular value Decomposition \cite{svd}. The singular value decomposition of a matrix
+                $\mathbf{A}$ of size $m \times n$ is the factorization of $\mathbf{A}$ into the product of
+                three matrices
+                \begin{align}
+                    \mathbf{A} = \mathbf{USV}^T \label{eqn:svd}
+                \end{align}
+                where $\mathbf{U}$ is an $n \times k$ matrix and $\mathbf{V}^T$ is a $k \times n$
+                matrix such that the columns of $\mathbf{U}$ and $\mathbf{V}$ are orthonormal and the matrix
+                $\mathbf{S}$ is diagonal with positive real entries representing the weights of the $k$
+                orthonormal vectors. Singular-value decomposition is used in recommender systems to predict
+                people's item ratings.
+
+            \item[PCA]:
+                Principal Component Analysis is a statistical procedure that uses orthogonal
+                transformation to convert a set of observations of possibly correlated variables into a set
+                of values of linearly uncorrelated variables called Principal Components (or sometimes,
+                principal modes of variation). The number of principal components is less than or equal to
+                the smaller of the number of original variables or the number of observations.
+
+            \item[LDA]: Latent Dirichlet Allocation is a generative statistical model that allows sets of
+                observations to be explained by unobserved groups that explain why some parts of the data
+                are similar \cite{lda}. LDA is used to find topics in a bag of
+                words model where explicit features aren't present. The features
+                are extracted from the given data iteratively.
+
+
+            \item[Dot product]: Dot product or scalar product is an algebraic operation that takes two
+                equal-length sequences of numbers (usually coordinate vectors) and returns a single
+                number.It is used as a measure to determine similarity among the given vectors. The dot
+                product of a given matrix with its transpose gives the similarity between the rows of the
+                matrix. Given an $n \times n$ matrix, the dot product similarity for each $a_{ij}$
+                can be calculated as $\mathbf{AA}^T$.
+
+            \item[KL Divergence]:
+                Kullback–Leibler divergence (also called relative entropy) is a measure of how one
+                probability distribution diverges from a second, expected probability distribution
+                \cite{kl_divergence}. It's represented by the following equation
+                \begin{align}
+                    D_{KL}(P||Q) = \sum_i P(i) \log \frac{P(i)}{Q(i)}
+                \end{align}
+
+            \item[Tensor]: Tensors are multi-dimensional arrays. Vectors and matrices are specific type of
+                tensors -- vectors are one-dimensional tensors, and matrices are
+                two-dimensional tensors.
+
+            \item[CP Decomposition]: CP decomposition can be considered as a generalization of the matrix
+                singular value decomposition (SVD) to tensors \cite{candecomp}\cite{parafac}. It is also
+                referred to as PARAFAC or CANDECOMP. CP decomposition factorizes the tensor into a
+                sum of outer products i.e it generates factor matrix for each mode with a given rank. For a 3 mode tensor:
+                \begin{align}
+                    X \approx \sum_{r} u_{ri} \cdot v_{rj} \cdot w_{rk}
+                \end{align}
+                where $r$ is the rank.
+
+            \item[Seed actors] : In this project, the seed set is a set of actors, which are used as the starting point
+                for Random Walk with Restart.
+
+            \item[PPR \& RWR]: Personalised PageRank with 'Random walk with
+                Restarts' aims at localizing the PageRank
+                algorithm for a subset of the graph using the seed vector. PageRank algorithm calculates how good each
+                Hub and Authority is in a graph using an adjacency matrix. In traditional PageRank, each time a restart
+                is done, the restart can happen at any of the nodes in the graph. In RWR approach towards PageRank, each
+                time a restart happens, the node is selected from one of the nodes in the seed vector. The resultant vector,
+                called steady state vector once it has been iterated until convergence was achieved, represents the
+                importance of each of the nodes in the graph taking within the locality of the seed vector. Given steady
+                state vector $\vec{u}_q$, the seed vector $\vec{v}_q$ and the restart probability $c$. At the start steady state vector is
+                initiate as the same values as seed vector. Each iteration
+                consists of the step: 
+                \begin{align}
+                    \vec{u}_q = (1-c)\mathbf{A}\vec{u}_q + c\vec{v}_q
+                \end{align}
+                until $\vec{u}_q$ converges \cite{rwr}.
+
+            \item[K-means clustering] : K-means clustering aims at grouping $n$ vectors into $k$ groups where each
+                observation belongs to the cluster with the nearest mean. It tries to reduce variance within a cluster.
+
+            \item[Decision Tree]:
+                A Decision Tree is used for classification of data by building a
+                graph, the leaf nodes of the graph are the labels provided to the data which is
+                able to satisfy the conditions provided in all the nodes above it leading to
+                root. A decision tree is used to predict class of a data point given its
+                attributes by using decision tree and checking which leaf node the given data
+                point belongs to.
+
+             \item[Entropy]:
+                 Entropy represents the difficulty of drawing a conclusion for
+                 a given dataset. The higher the entropy is of a system, the
+                 harder it is to predict the outcomes.
+
+             \item[Information Gain]:
+                 Information gain is decrease in entropy after a split in the
+                 decision tree has been made. 
+                \begin{align}
+                    \mbox{Information Gain} = \mbox{Ent}(X) - \left( \sum_k \frac{|x_k|}{|X|} \times \mbox{Ent}(X_k) \right)  \label{eqn:infogain}
+                \end{align}
+
+            \item[Random Forest]:
+                A collection of various weaker decision trees, this approach is
+                used to obtain a better prediction than a single decision tree.
+                The prediction which is the most common is accepted as the
+                predicted label for the given data point.
+
+            \item[Probabilistic Relevance Feedback]:
+                Relevance feedback is a process designed to produce improved
+                query formulations following an initial retrieval operation.
+                The relevance feedback procedure has the following advantages: 
+                \begin{itemize}
+                    \item It shields the user from details of the query formulation process, and constructs useful search statements without extensive knowledge of collection make-up and search environment. 
+                    \item It breaks down the search into a sequence of small steps which are designed to approach the wanted subject area gradually. 
+                    \item It provides a controlled query alteration process designed to emphasize some terms and to de-emphasize others.
+                \end{itemize}
+                For this project, probabilistic relevance feedback has been considered. In this method, the ranking of the documents in decreasing order has been done according to expression:
+                \begin{align}
+                    \log \left( \frac{p_r(x | \mbox{rel})}{p_r(x | \mbox{nonrel})} \right)
+                \end{align}
+
+                where Pr(X | rel) and Pr(x | nonrel) represent the
+                probabilities that a relevant or non-relevant item,
+                respectively, has vector representation X. It has also been
+                assumed that the terms are independently assigned to the
+                relevant and to the non relevant documents of a collection, and
+                that binary term weights restricted to 0 and 1 are assigned to
+                the documents. Using this, the query vector has been
+                constructed. The result from the relevance feedback mechanism
+                is provided by finding the dot product between the document and
+                the query vector. The feedback similarity between the document
+                and the query vector has been computed by using the following
+                values for the probabilities:
+
+                \begin{align}
+                    p(x|\mbox{rel}) = \frac{r_i + 0.5}{R+1}  \mbox{and} p(x|\mbox{nonrel}) = \frac{n_i - r_i + 0.5}{N -R + 1}
+                \end{align}
+
+                Where N = total number of items, R = total number of retrieved items, $r_i$ = total number of relevant retrieved items that include term i
+                    $n_i$ =  total number of retrieved items that include term i.  A slight modification is made to the above formula in order to handle the edge cases. For cases where the values of R and r are very small, the logarithm value of this term might give undefined error. Therefore, a niN adjustment factor is usually added. Thus, the improved equation for the similarity between the document and the query vector is as follows:
+
+                \begin{align}
+                    \sum_i d_i \log\left( \frac{r_i + n_i/N}{R - r_i + n_i/N} \div \frac{n_i - r_i + n_i/N}{N-R-n_i+r_i+n_i/N} \right) \label{eqn:prf}
+                \end{align}
+
+            \item[LSH]
+                Locality Sensitive Hashing is a technique of mapping the objects which are close in the given space into a same bucket.
+
+            \item[SVM]
+                Support vector machine (SVM) is a supervised learning algorithm that analyze data used for classification and regression
+                analysis. Given a set of training data, each train data is marked as belonging to either one or the other of the two labels, an SVM
+                training algorithm builds a model that assigns a label to the new examples from the test data, making it a non-probabilistic binary
+                linear classifier. 
+
+                N-ary SVM can be extended from a binary SVM by different techniques. One of them is one-vs-all SVM where the objective is to obtain
+                multi-label classification. In one-vs-all SVM, there are N binary classifiers trained where the two classes are considered to be one
+                class label and the rest of the actual class labels. Votes are calculated for each of the N binary classifiers and after counting
+                votes by each of the classifiers, a final label is assigned to the test dataset depending on the label which has the maximum votes.
+                Here, a soft margin SVM is considered for the project.
+
+                We are given a training dataset of n points of the form:
+                \begin{align*}
+                    (\vec{x}_1, y_1), (\vec{x}_2, y_2), ..., (\vec{x}_n, y_n)
+                \end{align*}
+
+                where x is the set of features and y is the class label. A hyperplane can be written as the set of points x satisfying the condition:
+                \begin{align*}
+                    \vec{w}\cdot \vec{x} - b = 0
+                \end{align*}
+
+            \item[Decision Tree Algorithm]
+                Decision trees have some inherent issues which need to be taken tackled to increase the accuracy of the decision tree. Overfitting,
+                deciding the proper max\_depth being some of them. The approach mentioned in this paper[16] uses an extra parameter of split
+                information that provides a further layer making sure that the splitting done is better. The split Information is calculated using the
+                formula 
+                \begin{align*}
+                    \mbox{splitinfo(X)} = - \sum_i \frac{|x_i|}{|x|} \times \log\left(\frac{|x_i|}{|X|}\right)
+                \end{align*}
+                 where X is the set before split and Xk is a split.  Finally, gain ratio is calculated, which is used to select the best split for the
+                 given set. The formula of gain ratio is,
+                \begin{align*}
+                    \mbox{gain ratio} = \frac{\mbox{info gain}}{\mbox{split info}}
+                \end{align*}
+                Decision trees can lead to overfitting in case there are many leaf nodes with only 1 object from training set belonging in that
+                branch, to tackle this, a min size is provided[15]. Once this size is reached, the node is converted to a Leaf node and accordingly a
+                confidence score is provided to the Leaf node. This confidence score is used, when the label needs to be predicted for a new data
+                point. Aggregation of the confidence score allows to take homogeneity of a Leaf node into consideration when doing a prediction.
+
+
+        \end{description}
+
+    \subsection{Goal Description}
+    The goal of the task is, given all the information available about the set
+    of movies a given user has watched, to recommend the user 5 more movies to
+    watch. The results from the previous three tasks have been studied and
+    compared in order to decide on the implementation approach used for this
+    task. The project is divided into five tasks. The five tasks are explained
+    below:
+        \begin{description}
+            \item[Task 1]: The objective of this task is to recommend movies to
+                a given user based on the movies the user has watched. The task
+                requires us to implement the recommendations using
+                dimensionality reduction techniques like PCA, SVD, Tensor
+                decomposition and Personalised Page Rank. Finally, all
+                recommendations are listed along with their metric distances,
+                to calculate the level of confidence in each recommendation.
+                Based on the common confidence metric one can re-evaluate the
+                recommendation to finalize which movies would be best suited
+                for the user.
+
+
+            \item[Task 2]: The objective of this task is to provide a
+                probabilistic relevance feedback to the outputs presented by
+                each of Task 1. The user is being asked to provide positive or
+                negative feedback on the existing recommendations and using the
+                probabilistic relevance feedback mechanism, an updated set of
+                results are displayed to the user. This continues till the user
+                decides to not provide any input.
+
+
+            \item[Task 3]:The objective of this task is to create an LSH for
+                movies in a 500 dimensions latent space. The task should also
+                provide a way to configure number of hashes, and number of
+                layers.
+
+
+            \item[Task 4]:In this task, User should be able to provide
+                feedback(relevant or irrelevant) for the results of task 3 and
+                relevance feedback should be considered for improving the
+                results
+
+            \item[Task5]:The objective of this task is to classify a given set
+                of movies based on the training set of data provided with
+                labels. The task requires to implement three types of
+                classifiers R-nearest neighbours, Decision trees and n-ary SVM.
+
+        \end{description}
+
+    \subsection{Assumptions}
+        \begin{enumerate}
+            \item It has been assumed that the dataset used for evaluation would be of the same format as the test dataset provided.
+            \item It has been assumed that positive feedback for a movie from the user implies that he is interested in results similar to the relevant movies . 
+            \item It has been assumed that negative feedback for a movie from the user implies that he does not want  these results ,hence they will not come up in the results.
+            \item In order to calculate the TF-IDF space of vectors, we consider
+                that the newer movies and newer tags should be given higher weight
+                than old movies and older tags.  Similarly, movies where the given
+                actor appears with a lower rank should be given a relatively higher
+                weight.
+            \item It is assumed that mlratings.csv represents the time when each user watched a movie, obtained from the timestamp column.
+            \item It is assumed that multi-labels are provided as input for task 5.
+        \end{enumerate}
+        \\
+        \begin{center}
+            \centering
+            \begin{tabular}{| c | r | l |}
+                    \hline
+                    \textbf{File} & \textbf{Column} & \textbf{Datatype} \\
+                    \hline
+                    \multirow{2}{*}{\texttt{genome-tags.csv}}  & \texttt{tagId} & Integer \\
+                                                               & \texttt{tag}   & String \\
+                    \hline
+                    \multirow{3}{*}{\texttt{imdb-actor-info.csv}}  & \texttt{actorid} & Integer \\
+                                                                   & \texttt{name}    & String \\
+                                                                   & \texttt{gender}  & String \\
+                    \hline
+                    \multirow{3}{*}{\texttt{mlmovies.csv}} & \texttt{movieid}   & Integer \\
+                                                           & \texttt{moviename} & String \\
+                                                           & \texttt{genres}    & String \\
+                    \hline
+                    \multirow{5}{*}{\texttt{mlratings.csv}}  & \texttt{movieid}   & Integer \\
+                                                             & \texttt{userid}    & Integer \\
+                                                             & \texttt{imdbid}    & Integer \\
+                                                             & \texttt{rating}    & Integer \\
+                                                             & \texttt{timestamp} & Timestamp \\
+                    \hline
+                    \multirow{4}{*}{\texttt{mltags.csv}} & \texttt{userid}    & Integer \\
+                                                         & \texttt{movieid}   & Integer \\
+                                                         & \texttt{tagid}     & Integer \\
+                                                         & \texttt{timestamp} & Timestamp \\
+                    \hline
+                    \texttt{mlusers.csv} & \texttt{userid} & Integer \\
+                    \hline
+                    \multirow{3}{*}{\texttt{movie-actor.csv}} & \texttt{movieid}            & Integer \\
+                                                              & \texttt{actorid}            & Integer \\
+                                                              & \texttt{actor\_movie\_rank} & Integer \\
+                    \hline
+            \end{tabular}
+        \end{center}
+        \\
+
+\section{Proposed Solution}
+    The proposed solution has been implemented using Python 3 where all the CSV dataset files are
+    used loaded into Python as a Pandas dataframe. Pandas is being used in the
+    implementation over a relational database in order to make the implementation faster and easier.
+
+    \subsection{Task 1}
+    The proposed solution has been implemented using Python 3 where all the CSV dataset files are
+    used loaded into Python as a Pandas dataframe. Pandas is being used in the
+    implementation over a relational database in order to make the implementation faster and easier.
+    \item \textbf{Calculation of TF-IDF}: A weighted term frequency has been calculated where the frequency of a
+        tag depends on the combined weight of actor movie rank and timestamp for calculating TF for an actor.
+        While calculating the TF in the space of actors, only the weight corresponding to actor movie rank has
+        been used because the TF in the actor space does not hold any
+        relationship with time. IDF has been calculated as per the given definition in
+        \eqref{eqn:idf}. This has been calculated by multiplying the weights provided by TF and IDF for every
+        tag/actor. For movie the TF\-IDF is calculated using timestamp
+        of the tag. The older the tag the lesser is its weight as shown in the equation \eqref{eqn:decay}.
+
+        \begin{enumerate}
+            \item There are two steps proposed to calculate how the weights would be assigned to the
+                tag vectors. Step (b) can be ignored while computing TF-IDF on the space of actors.
+                This can be explained as follows:
+                % \begin{enumerate}[a]
+                %     \item
+                %         This task requires us to recommend movies to the given
+                %         user by utilizing Dimensionality Reduction techniques
+                %         PCA and SVD.  Reconstruction error after dimensionality
+                %         reduction has been utilized here to find out how close
+                %         the movie is to the user. Eigen/Singular Values were
+                %         calculated by decomposing the Tag-Movie of all the user
+                %         movies matrix of the corresponding Term-Frequency
+                %         values. These TF values were weighted values, in which
+                %         Rating and tag-timestamp was taken into consideration.
+                %         A threshold of 1.00 was chosen heuristically to select
+                %         the number of latent semantics to create the dataset
+                %         with smaller number of dimensions. The reduced data was
+                %         then re-mapped to the original dimensions and
+                %         reconstruction error was then calculated. The movies
+                %         were then ordered in ascending order of the error. The
+                %         intuition behind this approach is that movies that were
+                %         closer or in the vicinity of the user data distribution
+                %         will have lower reconstruction error. 
+                %     \item This task required us to recommend movies to the
+                %         given user by using Latent Dirichlet Allocation. The TF
+                %         space is used to calculate the LDA of the model. LDA
+                %         was run on all movie tag-movie dataset. The number of
+                %         topics are taken heuristically based on data.  Two
+                %         matrices are formed from the latent features are
+                %         calculated. One matrix of the user movies and one
+                %         matrix of all the movies the user has not watched. For
+                %         all movies of user, we find K-L divergence with each
+                %         unwatched movie. The set of movies with lower K-L
+                %         distances are taken and the top 5 movies are selected
+                %         for the user to recommend. The intuition behind this
+                %         approach is that K-L distance will check the entropy
+                %         difference between the latent feature distribution of
+                %         the user in all movie space.
+                %     \item 
+                %         This task requires us to recommend movies for the given
+                %         user ID through tensor decomposition. A three mode
+                %         tensor has been leveraged for arriving at the
+                %         recommendations. The three tensor modes considered are
+                %         user ID, movie ID, rating. Using the complete dataset
+                %         for creating the tensor results in a huge tensor making
+                %         decomposition extremely memory and performance
+                %         intensive. To make this computation tangible, rules
+                %         have been defined to reduce the dataset and making the
+                %         resulting tensor decomposition computationally feasible
+                %         on a sufficiently powerful local computer. The tensor
+                %         creation rules are as follows:
+                %         \begin{enumerate}
+                %             \item Consider movies rated 3 or higher by the current user.
+                %             \item Take into account all users who have rated a subset of these movies with a rating 3 or higher.
+                %             \item This may still result in significantly higher number of users, choose 100 users.
+                %             \item Consider all the highly rated movies by the selected set of users.
+                %             \item Choose movies which have been rated by 10 users or higher.
+                %             \item Construct a three mode user-movie-rating tensor with the value being 1 if the corresponding user has given a specific rating for the corresponding movie, 0 otherwise.
+                %         \end{enumerate}
+                %         Once the tensor has been created, CP tensor
+                %         decomposition with rank 5 is performed to get the user
+                %         factor matrix. User factor matrix is clustered using
+                %         sklearn library’s Hierarchical Clustering
+                %         implementation i.e. Agglomerative Clustering. Once the
+                %         given user’s cluster has been obtained, all movies
+                %         rated by users belonging to the same cluster are
+                %         fetched and average. After filtering out movies already
+                %         seen by the current user, the recommendations are
+                %         presented to the user.
+                %
+                %     \item In this task, given all the information about the set
+                %         of movies that a given user has watched, it is required
+                %         to recommend 5 movies to the user. The requirement is
+                %         fulfilled using RWR algorithm [RWR paper] using seed as
+                %         the set of movies watched by the given user. TF-IDF
+                %         values are calculated for all the movies by assuming
+                %         each movies as a document and tags as the terms. The
+                %         TF-IDF values give the importance of each of the tag
+                %         for a given movie. The TF-IDF space represents how
+                %         important a tag is for that movie. The movie-movie
+                %         similarity matrix is computed by doing a dot product of
+                %         the movie TF-IDF space with its transpose. Thus, the
+                %         movie-movie similarity matrix will be computed by
+                %         comparing two movies on the TF-IDF space. This matrix
+                %         is then considered as the adjacency matrix for the RWR
+                %         computation. It means that this adjacency matrix
+                %         expresses the relationship among all the movies, hence
+                %         can be considered as an adjacency matrix with weight
+                %         assigned to its edges. This approach is similar to the
+                %         approach used in task 3.The V column vector has all its
+                %         entries to be zero other than the ones corresponding to
+                %         the set of movies watched by the given user. In general
+                %         cases for more than one seed, we give each seed an
+                %         equal probability. For this task, in order to give more
+                %         importance to the seeds that have movies higher rating,
+                %         we multiplied the value with higher rating with its
+                %         corresponding rating. The rating-weight is then
+                %         multiplied by (9) weight. This weight takes care of
+                %         older tags to have lesser importance. Then these
+                %         weights are normalized between 0 and 1 since these are
+                %         probabilities for the walk to start when we are
+                %         restarting randomly. The adjacency matrix is column
+                %         normalized. The set of movies watched by the given user
+                %         is obtained from mlratings.csv file. It is assumed that
+                %         the timestamp values provided in the file represent the
+                %         time when the user watched the given movie. A restart
+                %         probability of 0.8 is used. The criteria for
+                %         convergence is sum of modulus of differences between
+                %         the steady state vectors for two consecutive iterations
+                %         being less than 0.001. Once convergence is achieved,
+                %         the steady state vector represents the importance of
+                %         each movie. The 5 highest probabilities in steady state
+                %         vector, excluding the movies already watched by user,
+                %         represent the highest probabilities for the graph of
+                %         movies. These 5 movies are returned as the final
+                %         output.
+                %     \item 
+                %
+                %
+                %
+
+
+                    % \item \textbf{Weight assigned to actor movie rank}: The ‘actor movie rank’ as mentioned in the
+                    %     \path{movie-actor.csv} file needs to be considered while calculating TF for a particular actor
+                    %     ID. As mentioned in the project description, a lower rank would receive a higher weight for a
+                    %     given actor. A simple inverse proportionality relationship is used to assign weights. For
+                    %     instance, if, for an actor, the \path{actor_movie_rank} is 2, then its corresponding weight will be
+                    %     $\frac{1}{2}$ i.e. 0.5. This is considered while calculating the TF-IDF in the space of both
+                    %     tags and actors.
+                    %
+                    % \item \textbf{Weight assigned to timestamp}: As mentioned in the project description of Phase 1,
+                    %     newer movies and newer tags should be given higher weight than old movies and older tags. The
+                    %     information about the tag and movie and their corresponding timestamp is found in the \path{mltags.csv}
+                    %     file. This weight is also to be considered while calculating TF for a document. The following
+                    %     function has been identified to assign this weight:
+                    %     \begin{align}
+                    %         \text{weight} &= 1 - \frac{1}{1 + \delta} \label{eqn:decay}
+                    %         \intertext{where}
+                    %         \delta &= \frac{\mbox{(current timestamp - oldest timestamp)} \times 2}{\mbox{latest timestamp - oldest timestamp}}
+                    %     \end{align}
+                    %     This function has been chosen because of its inverse relationship with time and its slow
+                    %     convergence towards its asymptotes. In order to calculate the term frequency of a tag for a
+                    %     particular actor ID, the combined weight (both a and b) has been considered, achieved by simple
+                    %     multiplication of the two weights.
+                \end{enumerate}
+
+            % \item \textbf{Merging tables}: All tables contain different columns which provide different information
+            %     about the relationship between two columns in the dataset. However, to extract meaningful information
+            %     from the dataset, a number of these tables need to be combined. The tables required to be merged may
+            %     vary depending on the task. For example, to calculate TF/TF-IDF for a particular actor ID, to calculate
+            %     and assign the weights to different tags, mltags table need to be joined with movie-actor table. Also,
+            %     joining the two tables on movieID give information about which tags are relevant for an actor.
+
+
+        \end{enumerate}
+
+        \subsubsection{Task 1-a}
+           This task requires us to recommend movies to the given user by
+           utilizing Dimensionality Reduction techniques PCA and SVD.
+           Reconstruction error after dimensionality reduction has been
+           utilized here to find out how close the movie is to the user.
+           Eigen/Singular Values were calculated by decomposing the Tag-Movie
+           of all the user movies matrix of the corresponding Term-Frequency
+           values. These TF values were weighted values, in which Rating and
+           tag-timestamp was taken into consideration. A threshold of 1.00 was
+           chosen heuristically to select the number of latent semantics to
+           create the dataset with smaller number of dimensions. The reduced
+           data was then re-mapped to the original dimensions and
+           reconstruction error was then calculated. The movies were then
+           ordered in ascending order of the error. The intuition behind this
+           approach is that movies that were closer or in the vicinity of the
+           user data distribution will have lower reconstruction error. 
+
+
+        \subsubsection{Task 1-b}
+        This task required us to recommend movies to the given user by using
+        Latent Dirichlet Allocation. The TF space is used to calculate the LDA
+        of the model. LDA was run on all movie tag-movie dataset. The number of
+        topics are taken heuristically based on data.  Two matrices are formed
+        from the latent features are calculated. One matrix of the user movies
+        and one matrix of all the movies the user has not watched. For all
+        movies of user, we find K-L divergence with each unwatched movie. The
+        set of movies with lower K-L distances are taken and the top 5 movies
+        are selected for the user to recommend. The intuition behind this
+        approach is that K-L distance will check the entropy difference between
+        the latent feature distribution of the user in all movie space. 
+
+        \subsubsection{Task 1-c}
+        This task requires us to recommend movies for the given user ID through
+        tensor decomposition. A three mode tensor has been leveraged for
+        arriving at the recommendations. The three tensor modes considered are
+        user ID, movie ID, rating. Using the complete dataset for creating the
+        tensor results in a huge tensor making decomposition extremely memory
+        and performance intensive. To make this computation tangible, rules
+        have been defined to reduce the dataset and making the resulting tensor
+        decomposition computationally feasible on a sufficiently powerful local
+        computer. The tensor creation rules are as follows:
+
+        \begin{itemize}
+            \item Consider movies rated 3 or higher by the current user.
+            \item Take into account all users who have rated a subset of these movies with a rating 3 or higher.
+            \item This may still result in significantly higher number of users, choose 100 users.
+            \item Consider all the highly rated movies by the selected set of users.
+            \item Choose movies which have been rated by 10 users or higher.
+            \item Construct a three mode user-movie-rating tensor with the value
+                being 1 if the corresponding user has given a specific rating for
+                the corresponding movie, 0 otherwise.
+        \end{itemize}
+        Once the tensor has been created, CP tensor decomposition with rank
+        5 is performed to get the user factor matrix. User factor matrix is
+        clustered using sklearn library’s Hierarchical Clustering
+        implementation i.e. Agglomerative Clustering. Once the given user’s
+        cluster has been obtained, all movies rated by users belonging to
+        the same cluster are fetched and average. After filtering out
+        movies already seen by the current user, the recommendations are
+        presented to the user.
+
+
+        \subsubsection{Task 1-d}
+        In this task, given all the information about the set of movies that a
+        given user has watched, it is required to recommend 5 movies to the
+        user. The requirement is fulfilled using RWR algorithm [RWR paper]
+        using seed as the set of movies watched by the given user. TF-IDF
+        values are calculated for all the movies by assuming each movies as a
+        document and tags as the terms. The TF-IDF values give the importance
+        of each of the tag for a given movie. The TF-IDF space represents how
+        important a tag is for that movie. The movie-movie similarity matrix is
+        computed by doing a dot product of the movie TF-IDF space with its
+        transpose. Thus, the movie-movie similarity matrix will be computed by
+        comparing two movies on the TF-IDF space. This matrix is then
+        considered as the adjacency matrix for the RWR computation. It means
+        that this adjacency matrix expresses the relationship among all the
+        movies, hence can be considered as an adjacency matrix with weight
+        assigned to its edges. This approach is similar to the approach used in
+        task 3.The V column vector has all its entries to be zero other than
+        the ones corresponding to the set of movies watched by the given user.
+        In general cases for more than one seed, we give each seed an equal
+        probability. For this task, in order to give more importance to the
+        seeds that have movies higher rating, we multiplied the value with
+        higher rating with its corresponding rating. The rating-weight is then
+        multiplied by weight as follows:
+        \begin{align}
+            \text{weight} &= 1 - \frac{1}{1 + \delta} \label{eqn:decay}
+            \intertext{where}
+            \delta &= \frac{\mbox{(current timestamp - oldest timestamp)} \times 2}{\mbox{latest timestamp - oldest timestamp}}
+        \end{align}
+        This weight takes care of older tags to have
+        lesser importance. Then these weights are normalized between 0 and 1
+        since these are probabilities for the walk to start when we are
+        restarting randomly. The adjacency matrix is column normalized. The set
+        of movies watched by the given user is obtained from mlratings.csv
+        file. It is assumed that the timestamp values provided in the file
+        represent the time when the user watched the given movie. A restart
+        probability of 0.8 is used. The criteria for convergence is sum of
+        modulus of differences between the steady state vectors for two
+        consecutive iterations being less than 0.001. Once convergence is
+        achieved, the steady state vector represents the importance of each
+        movie. The 5 highest probabilities in steady state vector, excluding
+        the movies already watched by user, represent the highest probabilities
+        for the graph of movies. These 5 movies are returned as the final
+        output.
+
+        \subsubsection{Task 1-e}
+            In this task, given all the information about the set of movies that a given
+            user has watched, it is required to recommend 5 movies to the user. The
+            requirement is fulfilled using RWR algorithm \cite{rwr} using seed as the set
+            of movies watched by the given user. TF-IDF values are calculated for all the
+            movies by assuming each movies as a document and tags as the terms. The TF-IDF
+            values give the importance of each of the tag
+            for a given movie. The TF-IDF space represents how important a tag is for that movie. Dimensionality reduction has been performed in this tag space by using SVD. Then, the dataset has been reconstructed. The movie-movie
+            similarity matrix is computed by doing a dot product of this reconstructed dataset with its transpose. Thus,
+            the movie-movie similarity matrix will be computed by comparing two movies on the reconstructed dataset. This
+            matrix is then considered as the adjacency matrix for the RWR computation. It means that this adjacency
+            matrix expresses the relationship among all the movies, hence can be considered as an adjacency matrix
+            with weight assigned to its edges. This approach is similar to the approach used in task 3.The V column
+            vector has all its entries to be zero other than the ones corresponding to the set of movies watched by the
+            given user. In general cases for more than one seed, we give each seed an equal probability. For this task,
+            in order to give more importance to the seeds that have movies higher rating, we multiplied the value with
+            higher rating with its corresponding rating. The rating-weight is then multiplied by \eqref{eqn:decay}  weight. This weight
+            takes care of older tags to have lesser importance. Then these weights are normalized between 0 and 1
+            since these are probabilities for the walk to start when we are restarting randomly. The adjacency matrix is
+            column normalized. The set of movies watched by the given user is obtained from mlratings.csv file. It is
+            assumed that the timestamp values provided in the file represent the time when the user watched the given
+            movie. A restart probability of 0.8 is used. The criteria for convergence is sum of modulus
+            of differences between the steady state vectors for two consecutive iterations being less than 0.001. Once
+            convergence is achieved, the steady state vector represents the importance of each movie. The 5 highest
+            probabilities in steady state vector, excluding the movies already watched by user, represent the highest
+            probabilities for the graph of movies. These 5 movies are returned as the final output.
+
+
+    \subsection{Task 2}
+    The relevance feedback method implements the formula mentioned in \eqref{eqn:prf} where it has been explained in great detail. The user provides a
+    positive or negative feedback to the list of recommended movies. While calculating the query vector, the feature count of only the relevant movies
+    are considered while the feature space count of the non relevant movies are not considered. If a person does not provide any feedback to a set of
+    movies, it is interpreted that the user is indifferent to the presence of those movies in the recommendation and hence the movies which are not
+    provided any feedback does not participate in generating the query vector.  The way the term count for the relevant and irrelevant movies differ
+    for each subtask.
+
+        \subsubsection{Task 2-a}
+        In this task, the user is provided the set of movie recommendations based on dimensionality reduction techniques SVD/PCA. Here, the values of
+        the the latent features in newly projected space for movies is being taken into account while finding the relevant and irrelevant tags. For
+        example, for a given movie, if the value of a latent feature for a particular tag is zero or negative , then the count corresponding to it is
+        taken as 0. If this value is non-zero, then the count is 1. The term count of the relevant and irrelevant movies are used to calculate the
+        number of retrieved relevant items with that term and the number of retrieved irrelevant items with that term. The query vector is generated
+        by calculating the probability of each latent feature using the formula given in \eqref{eqn:prf}. The query thus generated is used to
+        calculate its similarity with all the other movies excluding the ones tagged as non relevant by the user. The matrix used for calculating
+        similarity is constructed by performing PCA/SVD on the movie tag TF-IDF space. The data matrix is projected onto the new space which is then
+        used to form the query in this space based upon the probabilities of each latent feature. Dot product of query vector with new latent space of
+        movies is used to calculate the similarity. This process of relevance feedback is continued till the user does not tag any of the movie
+        recommendations as irrelevant.
+
+
+        \subsubsection{Task 2-b}
+        In this task, the user is provided the set of movie recommendations based on dimensionality reduction techniques LDA. Here, the values of the
+        the latent features in newly projected space for movies is being taken into account while finding the relevant and irrelevant tags. For
+        example, for a given movie, if the value of a latent feature for a particular tag is zero or negative , then the count corresponding to it is
+        taken as 0. If this value is non-zero, then the count is 1. The term count of the relevant and irrelevant movies are used to calculate the
+        number of retrieved relevant items with that term and the number of retrieved irrelevant items with that term. The query vector is generated
+        by calculating the probability of each latent feature using the formula given in \eqref{eqn:prf}. The query thus generated is used to
+        calculate its similarity with all the other movies excluding the ones tagged as non relevant by the user. The matrix used for calculating
+        similarity is constructed by performing LDA space of the movies. The data matrix is projected onto the new space which is then used to form
+        the query in this space based upon the probabilities of each latent feature. Dot product of query vector with new latent space of movies is
+        used to calculate the similarity. This process of relevance feedback is continued till the user does not tag any of the movie recommendations
+        as irrelevant.
+
+        \subsubsection{Task 2-c}
+ In this task, the user is provided the set of movie recommendations based on tensor decomposition. Here, the values of the the latent features in newly projected space for movies is being taken into account while finding the relevant and irrelevant tags.. The term count of the relevant and irrelevant movies are used to calculate the number of retrieved relevant items with that term and the number of retrieved irrelevant items with that term. The query vector is generated by calculating the probability of each latent feature using the formula given in \eqref{eqn:prf} with correct equation number from terminology part  . The query thus generated is used to calculate its similarity with all the other movies excluding the ones tagged as non relevant by the user. The matrix used for calculating similarity is constructed by using the matrix along the movie mode after the decomposition of tensor. Dot product of query vector with new latent space of movies is used to calculate the similarity. This process of relevance feedback is continued till the user does not tag any of the movie recommendations as irrelevant.
+
+
+        \subsubsection{Task 2-d}
+        In this task, the user is provided the set of movie recommendations
+        based on Personalized Page Rank with RWR. Here, the TF-IDF values of
+        the tag space is being taken into account while finding the relevant
+        and irrelevant tags. For example, for a given movie, if the TF-IDF
+        value for a particular tag is zero, then the count corresponding to it
+        is taken as 0. If this value is non-zero, then the count is 1. The term
+        count of the relevant and irrelevant movies are used to calculate the
+        number of retrieved relevant items with that term and the number of
+        retrieved irrelevant items with that term. The query vector is
+        generated by calculating the probability of each tag using the formula
+        given in the terminology of probabilistic relevance feedback in Section
+        1. The query thus generated is used to calculate its similarity  with
+        all the other movies excluding the ones tagged as non relevant by the
+        user. Dot product is used to calculate the similarity. This process of
+        relevance feedback is continued till the user does not tag any of the
+        movie recommendations as irrelevant.
+
+        \subsubsection{Task 2-e}
+            In this task, the user is provided the set of movie recommendations
+            based on Personalized Page Rank with RWR. Here, the TF-IDF values
+            of the tag space is being taken into account while finding the
+            relevant and irrelevant tags . For example, for a given movie, if
+            the TF-IDF value for a particular tag is zero, then the count
+            corresponding to it is taken as 0. If this value is non-zero, then
+            the count is 1. The term count of the relevant and irrelevant
+            movies are used to calculate the number of retrieved relevant items
+            with that term and the number of retrieved irrelevant items with
+            that term. The query vector is generated by calculating the
+            probability of each tag using the formula given in the terminology
+            of probabilistic relevance feedback in Section 1. The query thus
+            generated is used to calculate its similarity  with all the other
+            movies excluding the ones tagged as non relevant by the user. Dot
+            product is used to calculate the similarity. This process of
+            relevance feedback is continued till the user does not tag any of
+            the movie recommendations as irrelevant.
+
+
+
+    \subsection{Task 3}
+     Locality sensitive hashing for movies in 500 dimension latent space
+     Locality sensitive hashing is an approach used for hashing the points
+     close to each other in to same bucket and points far away from each other
+     into different buckets. By doing this, for finding nearest neighbors, we
+     have small subset of data to evaluate. In the implementation, we are using
+     Euclidean distance.  The implementation has two parts; Hashing and Query.
+
+        \subsubsection{Hashing}
+        Below steps describe the implementation of hashing:
+    \begin{enumerate}
+        \item The function takes number of layers(L) and number of hashes per layer(K) as input.
+        \item Generates tf-idf for movies in the space of tags.
+        \item Use SVD for reducing the dimensions to 500 latent semantics.
+        \item For hashing the data, we are using random projection of points on to different vectors picked uniformly from a normal distribution with mean 0 and standard deviation of 1.
+        \item After projecting the data, one bit is generated for each point, i.e. the hash value will be zero if the projection is less than or equal to zero and will be 1 otherwise.
+        \item To reduce false positives, we are using ‘k’ number of hash functions (taken as input) and L such layer’s (also taken as input) to reduce misses.
+        \item Data is stored in a layer specific dictionary, where key will be the concatenated values of the hash generated by each hash function(Projection), values will be id’s of list of points that map to the specific hash.
+
+        \end{enumerate}
+
+        \subsubsection{Query}
+            Below steps describe the Query implementation:
+        \begin{enumerate}
+            \item The function takes a point in the latent space as input (one of the existing movie), and number of neighbors(r)
+            \item The query point is projected onto the same hyperplanes on which the points are projected while creating the index structure.
+            \item For each layer of projection, corresponding index data is looked up for a matching key, and the points in it are added to candidate list. The layer of projection to index data is one to one mapping, i.e one layer will have only one dictionary to be looked up.
+            \item If number of candidate points is less than the number of neighbors required, k(number of hashes per layer) is reduced by 1. i.e prefix comparison is used to fetch more data points. Visited buckets is tracked during the process for optimization.
+            \item Step 4 is repeated by dropping a bit from the rear end, for comparison at each step till number of candidates is greater than or equal to number of neighbors required.
+            \item For each candidate point the distance from the query point is calculated and sorted in ascending order. The top r candidate points are displayed on the screen.
+        \end{enumerate}
+
+    \subsection{Task 4}
+        This task involves imporving results of LSH search with user feedback.
+        This task is implemented as a part of task 3, whenever a movie’s nearest neighbor is queried, a prompt is given asking for user feedback.
+        Feedback can be Relevant(r), Irrelevant(i) or neutral(n). The given feedback is used for moving the query point in certain direction based on
+        relevant and irrelevant points.
+
+        Steps below describe how the query point is moved based on the feedback:
+        \begin{enumerate}
+            \item For every Relevant point the query is moved in that direction.
+            \item For every irrelevant point the query is moved toward the query point. i.e the difference between the query point and irrelevant point is added to the query point.
+            \item The new query point is calculated as mentioned below:
+            \item $\forall$ point in relevant points, $\delta_\mbox{relevant}$ = point -query point
+            \item $\forall$ point in irrelevant points, $\delta_\mbox{irrelevant}$ =query point-point
+            \item $\delta_{\mbox{total}}=(\sum \delta_{\mbox{relevant}}+ \sum \delta_{\mbox{irrelavant}})/\mbox{total number of feedbacks}$
+            \item new query point=query point + $\delta_{\mbox{total}}$
+            \item New query point = query point + delta
+            \item The new query point is used for searching new nearest neighbors, the irrelevant neighbors are filtered out if they appear again as nearest neighbors, and only relevant, neutral and new points are considered as candidates.
+        \end{enumerate}
+
+
+    \subsection{Task 5}
+        \subsubsection{R-nearest neighbour classifier}
+        In this task, given a set of labelled movies, we need to classify(according to the labels provided) all the
+        other movies in the database. The movie tag space of the labelled movies is taken as the training data. The movie tag space of  the remainder
+        movies is the test data for which the labels need to be predicted. The lsh index structure implemented in the above task is being used to
+        index the latent space of the training movies obtained after performing SVD in the original TF-IDF space. Next, for each movie, whose label
+        needs to be predicted, the latent space for it is hashed to obtain the nearest neighbours in the training data latent space(as explained in
+        task 3). Based upon the value of r, top r such movies (neighbours) are retrieved. The count of labels based on the labels of the  r neighbours
+        is maintained. The label which has the highest count is assigned to that movie.
+
+        \subsubsection{Decision tree classifier}
+        In this task, given a set of labelled movies, we need to classify(according to the labels provided) all the other
+        movies in the database. The movie tag space of the labelled movies is taken as the training data. The latent semantic space for the movie tags
+        is used as training data. The movie tag space is row normalised and the each term is the sum of number of times a given tag was provided for
+        the movie by users. The latent Semantic space is used for creating a node and a top-down approach is followed to create the decision tree
+        using a split which has  the  highest information gain. More than one decision tree is created, each of them using a random set of Latent
+        semantics. The final prediction for the movies is done by running all the movies not in the labelled set and providing a weight which provides
+        the confidence level for a prediction. The random forest that is being used is sub space random forest. A subset of dimensions obtained in
+        Latent Space are used to create one decision tree. Random selection of these subspaces is used to create different decision trees. 
+        The training procedure used is explained below:
+
+        \begin{enumerate}
+            \item Obtain the Latent Semantics of the Movies in tag space.
+            \item Obtain the movies in the Latent Space whose label has been provided in the input file.
+            \item Select a subspace of dimensions.
+            \item Create a root node which contains all the training dataset.
+            \item Recursively select the best splitting dimension and value from the dataset to create a new split.
+            \item Finally, if the dataset in a node reaches minimum value or all the labels in a node are same, convert that node to a Leaf node and assign a confidence score to that Leafnode.
+            \item Once all the decision trees are created, the training is complete and input of all the movies which did not appear in the input file but are present in the movie tag space are loaded.
+            \item Prediction of class label is done for each movie by each tree in the random forest and a confidence score is allotted to each movie which has a value greater than zero in the confidence score.
+            \item The output is shown in the order of decreasing confidence level for each movie for each label.
+        \end{enumerate}
+
+        \subsubsection{N-ary SVM}
+        For this task, the user input has been assumed to be the same as the previous two tasks. Here, firstly the train dataset is considered and the first step is to train the n-ary SVM. A one-to-all SVM has been implemented for this technique. The TF-IDF values of the tags have been calculated in the space of the movies.  After calculating the TF-IDF, dimensionality reduction has been performed in this dataset using PCA. This dataset is then used to train the SVM model. Once the dataset has been trained in the n-ary SVM model, then the test dataset is to be used to be classified on the model. N-ary SVM has been created as follows: 
+        \begin{enumerate}
+            \item Assume there are N labels. 
+            \item Create N binary SVM classifiers. 
+            \item In one-to-all SVM, one label is considered as one label. All the others are considered as another label.
+            \item For every test data, the SVM gives a prediction to imply if that movie has that class label or not. If it belongs to that class label, then it gives a +1 vote to that label. If it does not belong to that class label, then all the other class labels get a vote of +1. For every movie, the vote is cumulatively added for each SVM classifier. The final label for the movie is the label (genre) for which the count is maximum.
+            \item This is repeated for all the movies in the test dataset.
+        \end{enumerate}
+
+\section{Interface Specification}
+    The interface for the phase will be the command line interface. Invocation of each of the tasks is described below.
+    \begin{verbatim}
+
+Task  1a: python task1a.py <model> <userid>      # Where model can be PCA,SVD, or LDA.
+Task  1b: python task1b.py <model> <userid>
+Task  1c: python task1c.py <userid>
+Task  1d: python task1d.py <model> <userid>
+Task  1e: python task1e.py <userid>
+Task  2a: python task1a.py <model> <userid>
+Task  2b: python task1b.py <model> <userid>
+Task  2c: python task1c.py <model> <userid>
+Task  2d: python task1d.py <model> <userid>
+Task  2e: python task1e.py <model> <userid>
+Task 3,4: python lsh.py <number_of_layers> <number_of_hashes> <latent_space_dimension>
+            Note: same command is used for running task 3 and 4, for task 4 after query
+            the prompt will ask for feedback. The format of the feedback is space
+            separated string of i (irrelevant), r(relevant) and n(no feedback). Please
+            note, feedback must be given for every movie in the output. If you don’t want
+            a specific movie to be considered, please provide ‘n’ for that specific index.
+            Below is an example for five neighbour feedback, first is relevant, second is
+            irrelevant and rest are not considered:
+                r i n n n
+Task  5a: python Task5Knn.py <no_of_layers> <no_of_hashes> <dimensions> input.csv
+Task  5b: python svm.py input.csv
+Task  5c: python Task5DecisionTree.py input.csv
+
+\end{verbatim}
+
+\section{System Requirements/Execution Instructions}
+    \subsection{System Requirements}
+        \begin{itemize}
+            \item The system should have a minimum of 2 GB RAM in order to run large size datasets.
+            \item The system should already have Python 3.5 installed.
+            \item The system should support running Python executables.
+            \item The system should already have the following Python libraries installed:
+                \begin{itemize}
+                    \item \path{pandas}
+                    \item \path{numpy}
+                    \item \path{cvxpy}
+                    \item \path{dateutil}
+                    \item \path{sys}
+                    \item \path{math}
+                    \item \path{sklearn}
+                    \item \path{tensorly}
+                    \item \path{scipy}
+                    \item \path{__future__}
+                \end{itemize}
+                In case of absence of any of these libraries, it can be installed using \path{pip} \path{install}
+                \path{<library_name>} from a UNIX machine which has \path{pip} installed.
+            \item The dataset directory must be in the same working directory.
+                The dataset directory must be named 'Phase2\_data'
+        \end{itemize}
+
+    \subsection{Execution Instructions}
+        The execution instructions are as follows:
+        \begin{enumerate}
+            \item Download and uncompress the zip file.
+            \item \path{cd} to the folder.
+            \item Run the commands according to interface specification.
+        \end{enumerate}
+
+\section{Related Work}
+
+Recommendation system is a decision making strategy for users which helps them search
+through records of knowledge related to his/her interest or preference\cite{seventeenth}. Recommender
+systems handle the problem of information overload that users normally encounter by
+providing them with personalized, exclusive content and service recommendations. Recently,
+various approaches for building recommendation systems have been developed, which can
+utilize either collaborative filtering, content-based filtering \cite{contentbased} or hybrid filtering \cite{improving}.
+However the two approaches above have a number of drawbacks. Content based filtering can
+be applied only to a few types of content. Also, these approaches only provide results
+which are similar to what he has seen before thereby not providing any recommendations for
+new items. The collaborative filtering (CF) approach remedies for these two problems.
+Typically, CF-based recommendation systems do not use the actual content of the items for
+recommendation. Moreover, since other user profiles are also considered, user can explore
+new items. The nearest-neighbor algorithm is the earliest CF-based technique used in
+recommendation systems \cite{eighteenth}. With this algorithm, the similarity between users is evaluated
+based on their ratings of products, and the recommendation is generated considering the
+items visited by nearest neighbors of the user. However as the number of users increases
+Collaborative filtering on the other hand ignores the content of the item and hence does
+not consider the latent associations in the items. In order to address these problems, we
+have used various dimensionality reduction techniques like PCA/SVD and latent semantic
+indexing, LDA.
+
+\section{Conclusion}
+Different techniques including Dimensionality Reduction, probabilistic latent semantic
+analysis, Personalised Page Rank, Tensor Decomposition, decision trees, support vector
+machines, r-nearest neighbours were used to recommend movies to a given user whose all the
+information was available. In task 1, we have used dimensionality reduction and
+personalised page rank with Random walk to recommend movies. In task 2, all the above
+recommendations were improvised based on the  user input. User input was used to alter the
+query vector and assigning higher weights to tags that the user is inclined towards. In
+task 3, hashing is used on tfidf space of movies. Given L layers, the data is reduced to
+500 dimensions by performing Singular Value Decomposition. In order to reduce false
+positives multiple layers of hashes is used. Task 4 improvises the same recommendation in
+task 3 by using feedback given by the user. Task 5 classifies the given set of data using
+a labeled input. The techniques used in this are SVM, decision trees and K-nearest
+neighbours.
+
+
+
+% \begin{thebibliography}{9}
+\bibliography{report}
+\bibliographystyle{plain}
+
+\clearpage
+
+\section{Appendix}
+\begin{description}
+    \item[Nakul Chawla]: Worked on Task1
+    \item[Jitesh Kamble]: Worked on Task 1 and SVM in task 5.
+    \item[Harshdeep Sandhu]: Implemented Decision Tree Classifier and wrote the report for the same.
+    \item[Chaynika Saikia]: Worked on Task 2 and Task 1e.
+    \item[Simarpreet Kaur]: Worked on r-nearest neighbour based classification and probabilistic relevance feedback for PCA/SVD and Tensor based recommendations.
+    \item[Jayanth Kumar Melinavolagerehalli Jayaramaiah]: Implemented locality
+        sensitive hashing for movies in 500 dimensions and also implemented
+        relevance feedback for improving the results of LSH.
+\end{description}
+\end{document}

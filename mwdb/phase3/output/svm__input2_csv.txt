@@ -1,0 +1,50 @@
+moviename prediction
+                             Wonder Boys      Crime
+                         Erin Brockovich      Crime
+                          Romeo Must Die      Crime
+                                   U-571     Action
+                      Digimon: The Movie  Adventure
+                      Dungeons & Dragons  Adventure
+                          Sweet November      Drama
+                 3000 Miles to Graceland     Action
+                      Enemy at the Gates      Crime
+                            Brigham City      Crime
+                               Swordfish      Crime
+       Final Fantasy: The Spirits Within  Adventure
+                             Big Trouble      Crime
+                           Texas Rangers  Adventure
+                       Collateral Damage     Action
+                              Rollerball     Action
+                            Full Frontal      Drama
+                                 Ice Age  Adventure
+                           Stolen Summer      Drama
+                              Scooby-Doo  Adventure
+                       National Security     Action
+                        Shanghai Knights     Action
+                               Daredevil      Crime
+                      Cradle 2 the Grave      Crime
+                       What a Girl Wants      Drama
+                                  Levity      Drama
+        Sinbad: Legend of the Seven Seas  Adventure
+                                  Torque      Crime
+                       Against the Ropes      Drama
+                         Starsky & Hutch      Crime
+  Agent Cody Banks 2: Destination London     Action
+                        Dawn of the Dead      Crime
+Harry Potter and the Prisoner of Azkaban  Adventure
+       Charlie and the Chocolate Factory  Adventure
+                  Assault on Precinct 13      Crime
+                       Alone in the Dark     Action
+                             Constantine      Crime
+                                 Be Cool      Crime
+                                  Robots  Adventure
+                                Bandidas      Crime
+                               Annapolis      Drama
+                     Big Momma's House 2      Crime
+                             Eight Below     Action
+                  Madea's Family Reunion      Drama
+                          Over the Hedge  Adventure
+                         Freedom Writers      Drama
+                              Epic Movie  Adventure
+
+Accuracy: 89.36170212765957%

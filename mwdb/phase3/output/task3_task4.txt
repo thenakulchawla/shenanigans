@@ -1,0 +1,94 @@
+Script started on Wed Nov 29 20:24:18 2017
+(mwdb) Jayanths-MacBook-Pro:mwdb_phase3 mj$python lsh.py 10 7 500
+Generating movie tf-idf
+Menu:
+1.query point
+2.feedback
+3.exit
+enter your input
+1
+enter the query point
+4063
+enter number of neighbours
+5
+   movieid  distance                 moviename
+0     6778  2.904971       Brother Bear (2003)
+1     5349  3.333548      Lilo & Stitch (2002)
+2     5123  3.890415            Ice Age (2002)
+3     7261  3.967855  Home on the Range (2004)
+4     8096  4.019723         Collateral (2004)
+Menu:
+1.query point
+2.feedback
+3.exit
+enter your input
+1
+enter the query point
+8096
+enter number of neighbours
+10
+   movieid  distance                       moviename
+0     5123  0.669488                  Ice Age (2002)
+1     6759  0.686673             Mystic River (2003)
+2     6266  0.721315           Bruce Almighty (2003)
+3     8108  0.859840  AVP: Alien vs. Predator (2004)
+4     4252  0.914071                Swordfish (2001)
+5     8274  1.085080                Alexander (2004)
+6     7047  1.096729                  Monster (2003)
+7     8254  1.151734                      Saw (2004)
+8     8267  1.168896        Finding Neverland (2004)
+9     5350  1.177038          Minority Report (2002)
+Menu:
+1.query point
+2.feedback
+3.exit
+enter your input
+1
+enter the query point
+6266
+enter number of neighbours
+5
+   movieid  distance                                     moviename
+0     8096  0.721315                             Collateral (2004)
+1     4355  0.791877                         Legally Blonde (2001)
+2     8162  0.905138  Sky Captain and the World of Tomorrow (2004)
+3     8214  1.063587             Team America: World Police (2004)
+4     7815  1.089295                          Super Size Me (2004)
+Menu:
+1.query point
+2.feedback
+3.exit
+enter your input
+2
+enter feedback
+i r i r n
+   movieid  distance                          moviename
+0     4355  0.721959              Legally Blonde (2001)
+1     8214  0.988789  Team America: World Police (2004)
+2     8772  1.046623         Million Dollar Baby (2004)
+3     5576  1.482094            Punch-Drunk Love (2002)
+4     8787  1.698287            Meet the Fockers (2004)
+Menu:
+1.query point
+2.feedback
+3.exit
+enter your input
+2
+enter feedback
+r n i n n
+   movieid  distance                          moviename
+0     4355  0.693567              Legally Blonde (2001)
+1     5282  1.089770                 About a Boy (2002)
+2     8214  1.287116  Team America: World Police (2004)
+3     7049  1.419057               Cold Mountain (2003)
+4     4296  1.646121               Scary Movie 2 (2001)
+Menu:
+1.query point
+2.feedback
+3.exit
+enter your input
+3
+(mwdb) Jayanths-MacBook-Pro:mwdb_phase3 mj$ exit
+exit
+
+Script done on Wed Nov 29 20:29:46 2017

@@ -1,0 +1,74 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+# gazelle:python_root
+
+py_binary(
+    name = "differentiate_genre",
+    srcs = ["differentiate_genre.py"],
+    visibility = ["//mwdb/phase1:__subpackages__"],
+    deps = [
+        ":phase1",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+    ],
+)
+
+py_binary(
+    name = "print_actor_vector",
+    srcs = ["print_actor_vector.py"],
+    visibility = ["//mwdb/phase1:__subpackages__"],
+    deps = [
+        ":phase1",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+    ],
+)
+
+py_binary(
+    name = "print_genre_vector",
+    srcs = ["print_genre_vector.py"],
+    visibility = ["//mwdb/phase1:__subpackages__"],
+    deps = [
+        ":phase1",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+    ],
+)
+
+py_binary(
+    name = "print_user_vector",
+    srcs = ["print_user_vector.py"],
+    visibility = ["//mwdb/phase1:__subpackages__"],
+    deps = [
+        ":phase1",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+    ],
+)
+
+py_library(
+    name = "phase1",
+    srcs = [
+        "common.py",
+        "differentiate_genre.py",
+        "print_actor_vector.py",
+        "print_genre_vector.py",
+        "print_user_vector.py",
+    ],
+    data = [":dataset"],  # keep
+    imports = ["."],  # keep: scripts import common.py by bare name
+    visibility = ["//mwdb/phase1:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+    ],
+)
+
+# CSVs read at runtime by phase1 and phase2 (located relative to the scripts, see common.py).
+filegroup(
+    name = "dataset",
+    srcs = glob(["phase1_dataset/*.csv"]),
+    visibility = ["//mwdb:__subpackages__"],
+)

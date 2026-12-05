@@ -11,8 +11,8 @@ go_library(
         "//go-fundamentals/internal/errgroup",
         "//go-fundamentals/internal/producer",
         "//go-fundamentals/internal/waitgroup",
+        "//parchment",
         "@com_github_alecthomas_kong//:kong",
-        "@com_github_thenakulchawla_parchment//:parchment",
     ],
 )
 

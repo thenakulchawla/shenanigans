@@ -9,5 +9,5 @@ go_library(
     ],
     importpath = "github.com/thenakulchawla/shenanigans/go-fundamentals/internal/channels",
     visibility = ["//go-fundamentals:__subpackages__"],
-    deps = ["@com_github_thenakulchawla_parchment//:parchment"],
+    deps = ["//parchment"],
 )

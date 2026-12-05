@@ -1,0 +1,83 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+# gazelle:python_root
+
+py_binary(
+    name = "3b",
+    srcs = ["3b.py"],
+    data = ["//mwdb/phase1:dataset"],  # keep
+    visibility = ["//mwdb/phase2:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+    ],
+)
+
+py_binary(
+    name = "q1partb",
+    srcs = ["q1partb.py"],
+    data = ["//mwdb/phase1:dataset"],  # keep
+    visibility = ["//mwdb/phase2:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "q1partc",
+    srcs = ["q1partc.py"],
+    data = ["//mwdb/phase1:dataset"],  # keep
+    visibility = ["//mwdb/phase2:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "q2parta",
+    srcs = ["q2parta.py"],
+    data = ["//mwdb/phase1:dataset"],  # keep
+    visibility = ["//mwdb/phase2:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "q2partc",
+    srcs = ["q2partc.py"],
+    data = ["//mwdb/phase1:dataset"],  # keep
+    visibility = ["//mwdb/phase2:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+        "@pypi//tensorly",
+    ],
+)
+
+py_library(
+    name = "phase2",
+    srcs = [
+        "3b.py",
+        "q1partb.py",
+        "q1partc.py",
+        "q2parta.py",
+        "q2partc.py",
+    ],
+    visibility = ["//mwdb/phase2:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+        "@pypi//scikit_learn",
+        "@pypi//tensorly",
+    ],
+)

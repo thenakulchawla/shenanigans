@@ -5,26 +5,27 @@ import "strconv"
 // LC 3176
 func maximumLength(nums []int, k int) int {
 
-	if len(nums) < k {
-		return 0
-	}
+	n := len(nums)
+	// dp[i][j]: longest good subsequence ending at nums[i] using j changes
+	dp := make([][]int, n)
+	best := 0
 
-	count := 0
-	maxCount := 0
-
-	for i := 0; i < len(nums)-1; i++ {
-		if nums[i] != nums[i+1] {
-			count++
-			if count >= k {
-				maxCount = max(maxCount, count)
+	for i := 0; i < n; i++ {
+		dp[i] = make([]int, k+1)
+		for j := 0; j <= k; j++ {
+			dp[i][j] = 1
+			for p := 0; p < i; p++ {
+				if nums[p] == nums[i] {
+					dp[i][j] = max(dp[i][j], dp[p][j]+1)
+				} else if j > 0 {
+					dp[i][j] = max(dp[i][j], dp[p][j-1]+1)
+				}
 			}
-
-		} else {
-			count = 0
+			best = max(best, dp[i][j])
 		}
 	}
 
-	return maxCount
+	return best
 
 }
 

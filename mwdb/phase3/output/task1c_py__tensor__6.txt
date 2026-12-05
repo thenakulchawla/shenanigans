@@ -1,0 +1,14 @@
+
+movieid                                          moviename
+    494                             Much Ado About Nothing
+    584                         Terminator 2: Judgment Day
+    738  Dr. Strangelove or: How I Learned to Stop Worr...
+   6428  Pirates of the Caribbean: The Curse of the Bla...
+   1503                                            Con Air
+State relevant movies space separated ONLYState non relevant movies space separated ONLY      movieid                      moviename
+0           1                      Toy Story
+2887     6883  Highlander II: The Quickening
+2873     6853                        Darkman
+2874     6854                  Dead of Night
+2875     6857                       Desk Set
+State relevant movies space separated ONLY
