@@ -3,9 +3,8 @@
 #   uv pip compile requirements.in --python-version 3.11 --generate-hashes -o requirements_lock.txt
 
 # stellar-assignment
-flask<2.3  # flask-mongoengine 1.0 imports flask.json.JSONEncoder, removed in 2.3
+flask>=3  # Werkzeug 3 needs Flask 3
 flask-restful
-flask-mongoengine
 mongoengine
 python-dotenv
-werkzeug<3  # Flask 2.2 uses werkzeug.urls.url_quote, removed in 3.0
+werkzeug>=3.1.9  # security fix
