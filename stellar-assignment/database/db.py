@@ -1,8 +1,5 @@
-
-from flask_mongoengine import MongoEngine
-
-db = MongoEngine()
+import mongoengine as db
 
 
 def initialize_db(app):
-    db.init_app(app)
+    db.connect(**app.config["MONGODB_SETTINGS"])

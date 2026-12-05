@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/thenakulchawla/commitparser/commitparser"
+	"github.com/thenakulchawla/shenanigans/parse-git/commitparser"
 )
 
 func main() {

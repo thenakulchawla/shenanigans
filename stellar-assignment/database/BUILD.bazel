@@ -8,5 +8,5 @@ py_library(
     ],
     imports = [".."],
     visibility = ["//stellar-assignment:__subpackages__"],
-    deps = ["@pypi//flask_mongoengine"],
+    deps = ["@pypi//mongoengine"],
 )

@@ -31,6 +31,7 @@ gazelle(
     args = [
         "parse-git",
         "go-dsa",
+        "go-fundamentals",
         "workbench",
         "python-dsa",
         "lamport-clocks",
@@ -41,4 +42,4 @@ gazelle(
     gazelle = ":gazelle_bin",
 )
 
-exports_files(["go.mod", "go.work", "go.work.sum", "requirements_lock.txt"])
+exports_files(["go.mod", "go.sum", "requirements_lock.txt"])

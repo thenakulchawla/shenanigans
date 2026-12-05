@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
 go_library(
     name = "commitparser",
     srcs = ["parser.go"],
-    importpath = "github.com/thenakulchawla/commitparser/commitparser",
+    importpath = "github.com/thenakulchawla/shenanigans/parse-git/commitparser",
     visibility = ["//visibility:public"],
 )
 
