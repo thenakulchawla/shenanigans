@@ -1,0 +1,29 @@
+Script started on Wed 29 Nov 2017 11:22:49 PM MST
+]0;simar@simar-Inspiron-13-5378: ~/Documents/mwdb_phase3[01;32msimar@simar-Inspiron-13-5378[00m:[01;34m~/Documents/mwdb_phase3[00m$ mwdb
+(new) ]0;simar@simar-Inspiron-13-5378: ~/Documents/mwdb_phase3[01;32msimar@simar-Inspiron-13-5378[00m:[01;34m~/Documents/mwdb_phase3[00m$ python task1e.py SVD  125
+task1e.py:111: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: http://pandas.pydata.org/pandas-docs/stable/indexing.html#indexing-view-versus-copy
+  mlratings_user_df['watchability'] = mlratings_user_df['ts_weight'] * mlratings_user_df['rating']
+   movieid                     moviename
+0     6833  Looney Tunes: Back in Action
+1      654     James and the Giant Peach
+2     3300                    Volunteers
+3     4141                      Spy Kids
+4     6455       Spy Kids 3-D: Game Over
+State relevant movies space separated ONLY6833 654
+State non relevant movies space separated ONLY4141
+      movieid                     moviename
+2862     6833  Looney Tunes: Back in Action
+311       654     James and the Giant Peach
+1065     2413           Blast from the Past
+0           1                     Toy Story
+3600     8818                       Jinxed!
+State relevant movies space separated ONLY
+State non relevant movies space separated ONLY
+(new) ]0;simar@simar-Inspiron-13-5378: ~/Documents/mwdb_phase3[01;32msimar@simar-Inspiron-13-5378[00m:[01;34m~/Documents/mwdb_phase3[00m$ exit
+exit
+
+Script done on Wed 29 Nov 2017 11:43:08 PM MST

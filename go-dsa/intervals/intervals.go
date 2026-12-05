@@ -1,19 +1,15 @@
 package intervals
 
+import "sort"
+
 func sortIntervals(intervals [][]int) [][]int {
 
-	var res [][]int
+	res := make([][]int, len(intervals))
+	copy(res, intervals)
 
-	for i, interval := range intervals {
-		if i == 0 {
-			res = append(res, interval)
-		}
-
-		// insertion := sort.Search(len(res), func(index int) bool {
-		// 	return res[index][1] >= interval[0]
-		// })
-
-	}
+	sort.Slice(res, func(i, j int) bool {
+		return res[i][0] < res[j][0]
+	})
 
 	return res
 

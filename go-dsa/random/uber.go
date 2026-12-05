@@ -1,5 +1,7 @@
 package random
 
+import "slices"
+
 type Folder struct {
 	ID         int
 	SubFolders []int
@@ -77,7 +79,13 @@ func printPath(input int) []string {
 	}
 
 	if path, ok := trie.PathLookup[input]; ok {
-		names := make([]string, len(path))
+		names := make([]string, 0, len(path)+1)
+		for _, folder := range folders {
+			if folder.ID == 0 && slices.Contains(folder.SubFolders, path[0]) {
+				names = append(names, folder.Name)
+				break
+			}
+		}
 		for _, id := range path {
 			folder := foldersMap[id]
 			name := folders[folder].Name

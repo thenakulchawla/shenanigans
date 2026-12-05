@@ -8,7 +8,7 @@ func isMatch(s string, p string) bool {
 
 	firstMatch := len(s) > 0 && (rune(p[0]) == rune(s[0]) || rune(p[0]) == '.')
 
-	if len(p) >= 0 && p[1] == '*' {
+	if len(p) >= 2 && p[1] == '*' {
 		return isMatch(s, p[2:]) || (firstMatch && isMatch(s[1:], p))
 	}
 

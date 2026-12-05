@@ -43,6 +43,8 @@ Python:
 - `python-dsa` is flat: every script lives directly in `python-dsa/`, and its category goes in a comment frontmatter block at the top of the file (`# ---` / `# category: arrays` / `# ---`). Don't add subdirectories; don't name a file after a stdlib module (that's why the queue is `linked_queue.py`), since the directory is on `sys.path`.
 - Scripts import each other by bare name (`from node import Node`). Gazelle omits `imports` when a package is its own Python root, so the `python-dsa` library carries `imports = ["."],  # keep` — every binary depends on it and inherits the path.
 - Files with `if __name__ == "__main__"` become `py_binary` targets; `test_*.py` become `py_test`.
+- A directory that is its own `python_root` must be listed directly in the root `gazelle` args (e.g. `mwdb/phase1`, not `mwdb`) — otherwise Gazelle generates nothing for it.
+- Scripts that read data files get them via `data = [...]  # keep` and locate them relative to `__file__`, not the working directory (`bazel run` runs in the runfiles tree). See `mwdb/phase1/common.py`.
 
 C/C++ BUILD files are hand-written (`rules_cc`); Gazelle does not touch them.
 
@@ -54,8 +56,13 @@ C/C++ BUILD files are hand-written (`rules_cc`); Gazelle does not touch them.
 | `go-dsa` | Go | `//go-dsa/...` |
 | `go-fundamentals` | Go | `//go-fundamentals/cmd:learn-go` (binary; subcommands `defer`, `err-grp`, `wait-grp`, `channels`) |
 | `workbench` | Go | `//workbench/...` |
+| `parchment` | Go (library) | `//parchment` (contextual zerolog logger, used by `go-fundamentals` and `go-dsa/random`), `//parchment:parchment_test` |
+| `structiverse` | Go (library) | `//structiverse/stack`, `//structiverse/stack:stack_test` |
 | `python-dsa` | Python | `//python-dsa:<script>` (one `py_binary` per script, e.g. `:trie`) |
 | `stellar-assignment` | Python | `//stellar-assignment:run` (needs `ENV_FILE_LOCATION` and MongoDB) |
+| `mwdb/phase1` | Python | `//mwdb/phase1:print_actor_vector`, `:print_genre_vector`, `:print_user_vector`, `:differentiate_genre` (args as in its README.txt) |
+| `mwdb/phase2` | Python | `//mwdb/phase2:3b`, `:q1partb`, `:q1partc`, `:q2parta`, `:q2partc` (reads phase1's dataset) |
+| `mwdb/phase3` | Python | `//mwdb/phase3:task1a` … `:task1e`, `:lsh`, `:svm`, `:Task5Knn`, `:Task5DecisionTree` (+ `_v1` variants). Needs `mwdb/phase3/phase3_dataset/` (not in the repo yet); pass input-file args as absolute paths, since `bazel run` runs in the runfiles tree |
 | `lamport-clocks` | Python | `//lamport-clocks:red_envelope_algo` |
 | `clean` | Python | `//clean:macos` (`clean/clean/` is a checked-in venv, excluded) |
 | `test_programs` | Python, C++ | `//test_programs:endianness`, `:min_heap`, `:palindrome` |
@@ -66,7 +73,6 @@ The spatial DB "test" programs only print results and always exit 0, so they are
 
 Not in Bazel: `micrograd` and `learnml` (need `torch`), `advances-quadtree` (C++/Java, CMake), and the LaTeX dirs `thesis` and `advanceMemorySystems`.
 
-Known failing tests (logic bugs in practice solutions, not build issues): `//go-dsa/intervals:intervals_test`, `//go-dsa/random:random_test`.
 
 ### Versions
 

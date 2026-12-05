@@ -184,13 +184,13 @@ func middleElement(nums []int) int {
 	high := len(nums) - 1
 
 	mid := low + (high-low)/2
-	firstHalf := nums[low : mid-1]
-	secHalf := nums[mid+1 : high]
+	firstHalf := nums[low:mid]
+	secHalf := nums[mid+1 : high+1]
 
 	fmt.Println("first half: ", firstHalf)
 	fmt.Println("second half: ", secHalf)
 
-	return mid
+	return nums[mid]
 }
 
 func isPalindromeBig(num int) bool {

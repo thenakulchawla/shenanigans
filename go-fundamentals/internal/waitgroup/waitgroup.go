@@ -5,7 +5,7 @@ import (
 	"sync"
 
 	"github.com/thenakulchawla/shenanigans/go-fundamentals/internal/worker"
-	"github.com/thenakulchawla/parchment"
+	"github.com/thenakulchawla/shenanigans/parchment"
 )
 
 const NUM_THREADS = 5

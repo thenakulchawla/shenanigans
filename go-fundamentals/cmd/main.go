@@ -9,7 +9,7 @@ import (
 	egex "github.com/thenakulchawla/shenanigans/go-fundamentals/internal/errgroup"
 	"github.com/thenakulchawla/shenanigans/go-fundamentals/internal/producer"
 	wgex "github.com/thenakulchawla/shenanigans/go-fundamentals/internal/waitgroup"
-	"github.com/thenakulchawla/parchment"
+	"github.com/thenakulchawla/shenanigans/parchment"
 )
 
 var CLI struct {

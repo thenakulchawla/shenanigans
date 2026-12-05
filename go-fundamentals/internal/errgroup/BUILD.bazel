@@ -7,7 +7,7 @@ go_library(
     visibility = ["//go-fundamentals:__subpackages__"],
     deps = [
         "//go-fundamentals/internal/worker",
-        "@com_github_thenakulchawla_parchment//:parchment",
+        "//parchment",
         "@org_golang_x_sync//errgroup",
         "@org_uber_go_multierr//:multierr",
     ],

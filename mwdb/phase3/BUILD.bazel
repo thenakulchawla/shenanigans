@@ -1,0 +1,219 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+# gazelle:python_root
+# Scripts import each other (`import lsh`, `import task1a`); resolve those to the shared library,
+# not to the script's own py_binary.
+# gazelle:resolve py lsh //mwdb/phase3
+# gazelle:resolve py task1a //mwdb/phase3
+# gazelle:resolve py task2d //mwdb/phase3
+
+py_binary(
+    name = "Task5Knn",
+    srcs = ["Task5Knn.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "//mwdb/phase3",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "Task5Knn_v1",
+    srcs = ["Task5Knn_v1.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "//mwdb/phase3",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "lsh",
+    srcs = ["lsh.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "lsh_v1",
+    srcs = ["lsh_v1.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "svm",
+    srcs = ["svm.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "@pypi//cvxpy",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "svm_v1",
+    srcs = ["svm_v1.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "@pypi//cvxpy",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "task1a",
+    srcs = ["task1a.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "//mwdb/phase3",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "task1b",
+    srcs = ["task1b.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "//mwdb/phase3",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "task1c",
+    srcs = ["task1c.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "//mwdb/phase3",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+        "@pypi//tensorly",
+    ],
+)
+
+py_binary(
+    name = "task1d",
+    srcs = ["task1d.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "//mwdb/phase3",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+    ],
+)
+
+py_binary(
+    name = "task1e",
+    srcs = ["task1e.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "//mwdb/phase3",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_library(
+    name = "phase3",
+    srcs = [
+        "Task5DecisionTree.py",
+        "Task5DecisionTree_v1.py",
+        "Task5Knn.py",
+        "Task5Knn_v1.py",
+        "lsh.py",
+        "lsh_v1.py",
+        "svm.py",
+        "svm_v1.py",
+        "task1a.py",
+        "task1b.py",
+        "task1c.py",
+        "task1d.py",
+        "task1e.py",
+        "task2d.py",
+    ],
+    data = [":data"],  # keep
+    imports = ["."],  # keep: scripts import each other by bare name
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "@pypi//cvxpy",
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//python_dateutil",
+        "@pypi//scikit_learn",
+        "@pypi//tensorly",
+    ],
+)
+
+py_binary(
+    name = "Task5DecisionTree",
+    srcs = ["Task5DecisionTree.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+py_binary(
+    name = "Task5DecisionTree_v1",
+    srcs = ["Task5DecisionTree_v1.py"],
+    data = [":data"],  # keep
+    visibility = ["//mwdb/phase3:__subpackages__"],
+    deps = [
+        "@pypi//numpy",
+        "@pypi//pandas",
+        "@pypi//scikit_learn",
+    ],
+)
+
+# Files the scripts read at runtime: phase3_dataset/ (add it; see CLAUDE.md) plus the labelled inputs.
+filegroup(
+    name = "data",
+    srcs = glob(
+        ["phase3_dataset/**"],
+        allow_empty = True,
+    ) + [
+        "input2.csv",
+        "labelled_movies.csv",
+    ],
+)

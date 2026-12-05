@@ -3,7 +3,7 @@ package channels
 import (
 	"context"
 
-	"github.com/thenakulchawla/parchment"
+	"github.com/thenakulchawla/shenanigans/parchment"
 )
 
 func RunExamples(ctx context.Context) error {

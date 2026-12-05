@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "parchment",
+    srcs = ["parchment.go"],
+    importpath = "github.com/thenakulchawla/shenanigans/parchment",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_rs_zerolog//:zerolog"],
+)
+
+go_test(
+    name = "parchment_test",
+    srcs = ["parchment_test.go"],
+    embed = [":parchment"],
+    deps = [
+        "@com_github_rs_zerolog//:zerolog",
+        "@com_github_stretchr_testify//assert",
+    ],
+)

@@ -150,12 +150,12 @@ func TestIsMatch(t *testing.T) {
 func TestIsPalindrome(t *testing.T) {
 	t.Run("base", func(t *testing.T) {
 		s := "howoh"
-		require.True(t, isPalindrome(s, 32))
+		require.True(t, isPalindrome(s, 0b11111))
 	})
 
 	t.Run("base1", func(t *testing.T) {
 		s := "howoh1"
-		require.False(t, isPalindrome(s, 32))
+		require.False(t, isPalindrome(s, 0b111111))
 	})
 
 }

@@ -1,0 +1,33 @@
+ SVD
+
+ movieid                                     moviename
+2273     5283  Star Wars: Episode II - Attack of the Clones
+507      1185    Star Wars: Episode VI - Return of the Jedi
+3669     9096  Star Wars: Episode III - Revenge of the Sith
+387       904                            Gone with the Wind
+3937     9682                               Children of Men
+State relevant movies space separated ONLY3281 1185
+State non relevant movies space separated ONLY904
+      movieid                      moviename
+0           1                      Toy Story
+2886     6883  Highlander II: The Quickening
+2872     6853                        Darkman
+2873     6854                  Dead of Night
+2874     6857                       Desk Set
+
+PCA
+
+ movieid                                     moviename
+2273     5283  Star Wars: Episode II - Attack of the Clones
+507      1185    Star Wars: Episode VI - Return of the Jedi
+3669     9096  Star Wars: Episode III - Revenge of the Sith
+387       904                            Gone with the Wind
+3937     9682                               Children of Men
+State relevant movies space separated ONLY5283 1185
+State non relevant movies space separated ONLY904
+      movieid                                       moviename
+509      1185      Star Wars: Episode VI - Return of the Jedi
+2290     5283    Star Wars: Episode II - Attack of the Clones
+503      1172  Star Wars: Episode V - The Empire Strikes Back
+3686     9096    Star Wars: Episode III - Revenge of the Sith
+1116     2545       Star Wars: Episode I - The Phantom Menace

@@ -3,7 +3,7 @@ package random
 import (
 	"context"
 
-	"github.com/thenakulchawla/parchment"
+	"github.com/thenakulchawla/shenanigans/parchment"
 )
 
 func main() {

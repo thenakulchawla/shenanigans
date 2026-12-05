@@ -22,7 +22,7 @@ go_library(
     visibility = ["//visibility:public"],
     deps = [
         "//go-dsa/trie",
-        "@com_github_thenakulchawla_parchment//:parchment",
+        "//parchment",
     ],
 )
 
