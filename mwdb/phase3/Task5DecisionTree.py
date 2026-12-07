@@ -246,7 +246,7 @@ def run_classifier():
     print('Output:')
     print('(Label_Predicted:[movieids predicted])')
     for label in predicted_labels:
-        print(label,[element[0] for element in sorted(predicted_labels[label], key= lambda predicted_label : predicted_label[1],reverse=True)])
+        print(label,[int(element[0]) for element in sorted(predicted_labels[label], key= lambda predicted_label : predicted_label[1],reverse=True)])
 
 pd.set_option('display.max_columns', 500)
 pd.set_option('display.width', 1000)

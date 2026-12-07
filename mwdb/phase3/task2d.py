@@ -4,10 +4,12 @@ from sklearn.decomposition import PCA, TruncatedSVD, LatentDirichletAllocation
 from numpy.linalg import matrix_rank
  
 
+# These binarize `table`'s numeric columns in place; callers rely on `table` itself changing.
+# (They used to write through table._get_numeric_data(), which is a copy under pandas 3's copy-on-write.)
 def latent_tag_count(table):
-    num = table._get_numeric_data()
-    num[num < 0] = 0
-    num[num > 0] = 1
+    cols = table.select_dtypes('number').columns
+    num = table[cols]
+    table[cols] = num.mask(num < 0, 0).mask(num > 0, 1)
     #means = table.mean(axis=0)
     #table[(table > 0) & (table < means)] = 1
     #table[(table >= means)] = 2
@@ -15,9 +17,9 @@ def latent_tag_count(table):
     return  table
 
 def latent_tag_count_lda(table):
-    num = table._get_numeric_data()
-    num[num < 0.5] = 0
-    num[num >= 0.5] = 1
+    cols = table.select_dtypes('number').columns
+    num = table[cols]
+    table[cols] = num.mask(num < 0.5, 0).mask(num >= 0.5, 1)
     return table
 
 def ask_user_input():
@@ -101,13 +103,13 @@ def generate_movie_tag_matrix(table):
     temp_pivot.fillna(0, inplace=True)
     means = temp_pivot.mean(axis=0)
     for col in temp_pivot.columns:
-        temp_pivot[col][temp_pivot[col] < means[col]] = 0
-        temp_pivot[col][temp_pivot[col] != 0] = 1
+        temp_pivot.loc[temp_pivot[col] < means[col], col] = 0
+        temp_pivot.loc[temp_pivot[col] != 0, col] = 1
     return temp_pivot
 
 def generate_query(df1,df2):
     #pdb.set_trace()
-    query = pd.Series(0, index=df1.columns)
+    query = pd.Series(0.0, index=df1.columns)
     N = len(df1)
     R = len(df2.columns)
     df2 = df2.T

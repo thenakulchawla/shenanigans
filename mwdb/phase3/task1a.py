@@ -120,12 +120,9 @@ def main():
     df_other_movies_matrix = df_other_movie_pivot[all_tags['tagid']]
     u, s, v = np.linalg.svd(df_user_movies_matrix.values, full_matrices=True)
 
-    i = 0
-    val = s[i]
-    while val > 1:
-        i+=1
-        val=s[i]
-    no_of_components = i
+    # Keep the components with singular value > 1 (s is sorted descending). Bounded, since every value
+    # can be > 1; TruncatedSVD and PCA need fewer components than the matrix's smaller side.
+    no_of_components = min(int((s > 1).sum()), min(df_user_movies_matrix.shape) - 1)
 
     if model == 'SVD':
         svd = TruncatedSVD(n_components=no_of_components)
