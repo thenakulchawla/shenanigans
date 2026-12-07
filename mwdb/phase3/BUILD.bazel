@@ -158,6 +158,7 @@ py_library(
         "Task5DecisionTree_v1.py",
         "Task5Knn.py",
         "Task5Knn_v1.py",
+        "generate_dataset.py",
         "lsh.py",
         "lsh_v1.py",
         "svm.py",
@@ -216,4 +217,10 @@ filegroup(
         "input2.csv",
         "labelled_movies.csv",
     ],
+)
+
+py_binary(
+    name = "generate_dataset",
+    srcs = ["generate_dataset.py"],
+    visibility = ["//mwdb/phase3:__subpackages__"],
 )

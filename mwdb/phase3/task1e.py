@@ -90,12 +90,9 @@ if __name__ == "__main__":
     temp_pivot.fillna(0, inplace=True)
     u, s, v = np.linalg.svd(temp_pivot.values, full_matrices=True)
 
-    i = 0
-    val = s[i]
-    while val > 1:
-        i+=1
-        val=s[i]
-    no_of_components = i
+    # Keep the components with singular value > 1 (s is sorted descending). Bounded, since every value
+    # can be > 1; TruncatedSVD also needs fewer components than features.
+    no_of_components = min(int((s > 1).sum()), temp_pivot.shape[1] - 1)
     svd = TruncatedSVD(n_components=no_of_components)
     svd.fit(temp_pivot)
     svd_transformed_data = svd.transform(temp_pivot.values)

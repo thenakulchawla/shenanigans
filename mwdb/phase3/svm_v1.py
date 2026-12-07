@@ -102,12 +102,9 @@ def main():
 
     u, s, v = np.linalg.svd(df_tfidf_pivot.values, full_matrices=True)
 
-    i = 0
-    val = s[i]
-    while val > 1:
-        i+=1
-        val=s[i]
-    no_of_components = i
+    # Keep the components with singular value > 1 (s is sorted descending). Bounded, since every value
+    # can be > 1; PCA allows at most min(n_samples, n_features).
+    no_of_components = int(np.min([(s > 1).sum(), *df_tfidf_pivot.shape]))  # not min(): `from cvxpy import *` shadows it
 
     pca = PCA(n_components=no_of_components)
     # pca.fit(df_tfidf_pivot)

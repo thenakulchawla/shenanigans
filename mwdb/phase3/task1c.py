@@ -48,7 +48,9 @@ def task1c(df_mlratings, df_mlmovies, userid, R=5, debug=False):
     tensor_np = tensor
     tensor = tl.tensor(tensor_np)
 
-    _, factors = parafac(tensor, R, n_iter_max=100, init='svd', tol=1e-03, random_state=1, verbose=False)
+    # The rating mode has only 2 values (ratings > 3) but R=5, so tensorly's ALS solve is singular without
+    # a tiny ridge term (older tensorly tolerated it).
+    _, factors = parafac(tensor, R, n_iter_max=100, init='svd', tol=1e-03, random_state=1, verbose=False, l2_reg=1e-6)
 
     user_clusters = AgglomerativeClustering(R).fit_predict(tl.to_numpy(factors[0]))
     given_user_cluster = user_clusters[user_index[userid]]

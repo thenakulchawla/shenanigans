@@ -62,7 +62,7 @@ C/C++ BUILD files are hand-written (`rules_cc`); Gazelle does not touch them.
 | `stellar-assignment` | Python | `//stellar-assignment:run` (needs `ENV_FILE_LOCATION` and MongoDB) |
 | `mwdb/phase1` | Python | `//mwdb/phase1:print_actor_vector`, `:print_genre_vector`, `:print_user_vector`, `:differentiate_genre` (args as in its README.txt) |
 | `mwdb/phase2` | Python | `//mwdb/phase2:3b`, `:q1partb`, `:q1partc`, `:q2parta`, `:q2partc` (reads phase1's dataset) |
-| `mwdb/phase3` | Python | `//mwdb/phase3:task1a` … `:task1e`, `:lsh`, `:svm`, `:Task5Knn`, `:Task5DecisionTree` (+ `_v1` variants). Needs `mwdb/phase3/phase3_dataset/` (not in the repo yet); pass input-file args as absolute paths, since `bazel run` runs in the runfiles tree |
+| `mwdb/phase3` | Python | `//mwdb/phase3:task1a` … `:task1e`, `:lsh`, `:svm`, `:Task5Knn`, `:Task5DecisionTree` (+ `_v1` variants). `phase3_dataset/` is synthetic, made by `generate_dataset.py` (seeded; rerun it after changing it, e.g. `bazel run //mwdb/phase3:generate_dataset`). Pass input-file args as absolute paths, since `bazel run` runs in the runfiles tree |
 | `lamport-clocks` | Python | `//lamport-clocks:red_envelope_algo` |
 | `clean` | Python | `//clean:macos` (`clean/clean/` is a checked-in venv, excluded) |
 | `test_programs` | Python, C++ | `//test_programs:endianness`, `:min_heap`, `:palindrome` |
